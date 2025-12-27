@@ -1,0 +1,3540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Past Master · Heideggerian Technology Codex</title>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --white: #ffffff;
+  --gray-50: #f9fafb;
+  --gray-100: #f3f4f6;
+  --gray-200: #e5e7eb;
+  --gray-300: #d1d5db;
+  --gray-400: #9ca3af;
+  --gray-500: #6b7280;
+  --gray-600: #4b5563;
+  --gray-700: #374151;
+  --gray-800: #1f2937;
+  --gray-900: #111827;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+}
+
+body {
+  font-family: 'EB Garamond', 'Times New Roman', Georgia, serif;
+  background: var(--white);
+  color: var(--gray-800);
+  line-height: 1.7;
+  min-height: 100vh;
+}
+
+header {
+  border-bottom: 1px solid var(--gray-200);
+  padding: 2.5rem 2rem 2rem;
+  text-align: center;
+  background: var(--white);
+}
+
+header h1 {
+  font-size: 1.6rem;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  margin-bottom: 1rem;
+  color: var(--gray-900);
+}
+
+header .epigraph {
+  max-width: 560px;
+  margin: 0 auto;
+  color: var(--gray-600);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+header .epigraph-source {
+  display: block;
+  margin-top: 0.4rem;
+  font-size: 0.8rem;
+  color: var(--gray-500);
+}
+
+main {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.sidebar {
+  background: var(--white);
+  border-right: 1px solid var(--gray-200);
+  padding: 1.25rem 1rem;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+  font-size: 0.875rem;
+}
+
+.sidebar h2 {
+  font-size: 0.65rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--gray-500);
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--gray-200);
+}
+
+.filter-section {
+  margin-bottom: 1.25rem;
+}
+
+.filter-section h3 {
+  font-size: 0.65rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--gray-500);
+  margin-bottom: 0.4rem;
+}
+
+.filter-btn {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 0.3rem 0.4rem;
+  margin-bottom: 0.1rem;
+  background: transparent;
+  border: none;
+  font-family: 'EB Garamond', Georgia, serif;
+  font-size: 0.875rem;
+  color: var(--gray-600);
+  cursor: pointer;
+  transition: all 0.1s ease;
+  border-radius: 2px;
+}
+
+.filter-btn:hover {
+  background: var(--gray-100);
+  color: var(--gray-800);
+}
+
+.filter-btn.active {
+  background: var(--gray-100);
+  color: var(--gray-900);
+}
+
+.layer-indicator {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  margin-right: 0.4rem;
+  vertical-align: middle;
+  opacity: 0.8;
+}
+
+.layer-mechanical { background: #047857; }
+.layer-cybernetic { background: #6d28d9; }
+.layer-programmed { background: #b91c1c; }
+.layer-transcendent { background: #1d4ed8; }
+.layer-institutional { background: #b45309; }
+.layer-biological { background: #4d7c0f; }
+
+.onto-ge-stell { background: #6d28d9; }
+.onto-bestand { background: #7c3aed; }
+.onto-seinsvergessenheit { background: #4f46e5; }
+.onto-ouden { background: #111827; }
+.onto-geviert { background: #047857; }
+.onto-gelassenheit { background: #0e7490; }
+
+.content {
+  padding: 1.5rem 2.5rem;
+  max-width: 800px;
+  background: var(--white);
+}
+
+.view-toggle {
+  display: flex;
+  gap: 0.2rem;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--gray-200);
+}
+
+.view-btn {
+  padding: 0.35rem 0.75rem;
+  background: transparent;
+  border: 1px solid var(--gray-300);
+  font-family: 'EB Garamond', Georgia, serif;
+  font-size: 0.8rem;
+  color: var(--gray-600);
+  cursor: pointer;
+  transition: all 0.1s ease;
+  border-radius: 2px;
+}
+
+.view-btn:hover {
+  border-color: var(--gray-400);
+  color: var(--gray-700);
+}
+
+.view-btn.active {
+  background: var(--gray-800);
+  border-color: var(--gray-800);
+  color: var(--white);
+}
+
+.framework-intro {
+  margin-bottom: 1.5rem;
+}
+
+.framework-intro .concept-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+}
+
+.concept-card {
+  padding: 0.75rem 1rem;
+  background: var(--white);
+  border: 1px solid var(--gray-200);
+}
+
+.concept-card h4 {
+  font-size: 0.9rem;
+  font-weight: 500;
+  margin-bottom: 0.15rem;
+  color: var(--gray-800);
+}
+
+.concept-card .german {
+  font-size: 0.75rem;
+  color: var(--gray-500);
+  font-style: italic;
+}
+
+.concept-card p {
+  font-size: 0.75rem;
+  color: var(--gray-600);
+  margin-top: 0.4rem;
+  line-height: 1.45;
+}
+
+.stratigraphy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.stratum {
+  border: 1px solid var(--gray-200);
+  background: var(--white);
+}
+
+.stratum-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.6rem 0.85rem;
+  cursor: pointer;
+}
+
+.stratum:not(.collapsed) .stratum-header {
+  border-bottom: 1px solid var(--gray-100);
+}
+
+.stratum-header h3 {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--gray-800);
+}
+
+.stratum-toggle {
+  font-size: 0.65rem;
+  color: var(--gray-400);
+  transition: transform 0.15s ease;
+}
+
+.stratum.collapsed .stratum-toggle {
+  transform: rotate(-90deg);
+}
+
+.stratum-desc {
+  padding: 0 0.85rem 0.6rem;
+  font-size: 0.8rem;
+  font-style: italic;
+  color: var(--gray-500);
+}
+
+.stratum-items {
+  padding: 0.4rem 0.85rem 0.75rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+
+.stratum.collapsed .stratum-desc,
+.stratum.collapsed .stratum-items {
+  display: none;
+}
+
+.stratum-item {
+  padding: 0.2rem 0.5rem;
+  background: var(--gray-50);
+  border: 1px solid var(--gray-200);
+  font-size: 0.8rem;
+  color: var(--gray-700);
+  cursor: pointer;
+  transition: all 0.1s ease;
+}
+
+.stratum-item:hover {
+  background: var(--gray-100);
+  border-color: var(--gray-300);
+}
+
+.stratum-item .onto-badge {
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  margin-left: 0.35rem;
+  vertical-align: middle;
+}
+
+.ontology-view {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.onto-stratum {
+  border: 1px solid var(--gray-200);
+  background: var(--white);
+}
+
+.onto-stratum-header {
+  padding: 0.6rem 0.85rem;
+  border-bottom: 1px solid var(--gray-100);
+}
+
+.onto-stratum-header h3 {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--gray-800);
+}
+
+.onto-stratum-header h3 .german {
+  font-weight: 400;
+  font-size: 0.85rem;
+  color: var(--gray-500);
+}
+
+.onto-desc {
+  padding: 0.6rem 0.85rem;
+  font-size: 0.8rem;
+  color: var(--gray-600);
+  border-bottom: 1px solid var(--gray-100);
+}
+
+.onto-desc blockquote {
+  margin-top: 0.4rem;
+  padding-left: 0.85rem;
+  border-left: 2px solid var(--gray-300);
+  font-style: italic;
+  font-size: 0.8rem;
+  color: var(--gray-500);
+}
+
+.onto-items {
+  padding: 0.6rem 0.85rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+
+.onto-item {
+  padding: 0.2rem 0.5rem;
+  background: var(--gray-50);
+  border: 1px solid var(--gray-200);
+  font-size: 0.8rem;
+  color: var(--gray-700);
+  cursor: pointer;
+  transition: all 0.1s ease;
+}
+
+.onto-item:hover {
+  background: var(--gray-100);
+  border-color: var(--gray-300);
+}
+
+.onto-item .layer-badge {
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  margin-left: 0.35rem;
+  vertical-align: middle;
+}
+
+.tech-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 0.6rem;
+}
+
+.tech-card {
+  border: 1px solid var(--gray-200);
+  padding: 0.85rem 1rem;
+  background: var(--white);
+  cursor: pointer;
+  transition: all 0.1s ease;
+}
+
+.tech-card:hover {
+  border-color: var(--gray-300);
+  background: var(--gray-50);
+}
+
+.tech-card .layer-tag {
+  display: inline-block;
+  padding: 0.1rem 0.35rem;
+  font-size: 0.6rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--white);
+  margin-bottom: 0.4rem;
+}
+
+.tech-card.mechanical .layer-tag { background: #047857; }
+.tech-card.cybernetic .layer-tag { background: #6d28d9; }
+.tech-card.programmed .layer-tag { background: #b91c1c; }
+.tech-card.institutional .layer-tag { background: #b45309; }
+.tech-card.biological .layer-tag { background: #4d7c0f; }
+.tech-card.transcendent .layer-tag { background: #1d4ed8; }
+
+.tech-card .onto-tag {
+  display: inline-block;
+  padding: 0.1rem 0.35rem;
+  font-size: 0.55rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--white);
+  margin-left: 0.2rem;
+  margin-bottom: 0.4rem;
+}
+
+.tech-card .onto-tag.ge-stell { background: #6d28d9; }
+.tech-card .onto-tag.bestand { background: #7c3aed; }
+.tech-card .onto-tag.seinsvergessenheit { background: #4f46e5; }
+.tech-card .onto-tag.ouden { background: #111827; }
+.tech-card .onto-tag.geviert { background: #047857; }
+.tech-card .onto-tag.gelassenheit { background: #0e7490; }
+
+.tech-card h4 {
+  font-size: 0.95rem;
+  font-weight: 500;
+  margin-bottom: 0.3rem;
+  color: var(--gray-900);
+}
+
+.tech-card .summary {
+  font-size: 0.8rem;
+  color: var(--gray-600);
+  line-height: 1.45;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.detail-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.35);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 2rem;
+}
+
+.detail-overlay.active {
+  display: flex;
+}
+
+.detail-panel {
+  background: var(--white);
+  max-width: 640px;
+  width: 100%;
+  max-height: 85vh;
+  overflow-y: auto;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.12);
+}
+
+.detail-header {
+  padding: 1.25rem 1.5rem 0.85rem;
+  border-bottom: 1px solid var(--gray-200);
+  position: relative;
+}
+
+.close-btn {
+  position: absolute;
+  top: 0.85rem;
+  right: 0.85rem;
+  width: 26px;
+  height: 26px;
+  border: none;
+  background: transparent;
+  font-size: 1.15rem;
+  color: var(--gray-400);
+  cursor: pointer;
+  transition: all 0.1s ease;
+}
+
+.close-btn:hover {
+  color: var(--gray-600);
+}
+
+.detail-header h2 {
+  font-size: 1.25rem;
+  font-weight: 500;
+  margin-bottom: 0.4rem;
+  padding-right: 1.5rem;
+  color: var(--gray-900);
+}
+
+.detail-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  font-size: 0.7rem;
+}
+
+.detail-meta .tag {
+  padding: 0.12rem 0.4rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.detail-body {
+  padding: 1.25rem 1.5rem 1.5rem;
+}
+
+.detail-section {
+  margin-bottom: 1.25rem;
+}
+
+.detail-section:last-child {
+  margin-bottom: 0;
+}
+
+.detail-section h4 {
+  font-size: 0.65rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--gray-500);
+  margin-bottom: 0.4rem;
+}
+
+.detail-section p {
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: var(--gray-700);
+}
+
+.detail-section .quote {
+  margin-top: 0.6rem;
+  padding: 0.6rem 0.85rem;
+  background: var(--gray-50);
+  border-left: 2px solid var(--gray-300);
+  font-style: italic;
+  font-size: 0.85rem;
+  color: var(--gray-600);
+}
+
+.heideggerian-analysis {
+  margin-top: 1.25rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--gray-200);
+}
+
+.heideggerian-analysis h3 {
+  font-size: 0.65rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--gray-500);
+  margin-bottom: 0.85rem;
+}
+
+.onto-field {
+  margin-bottom: 0.85rem;
+}
+
+.onto-field h5 {
+  font-size: 0.6rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--gray-400);
+  margin-bottom: 0.2rem;
+}
+
+.onto-field p {
+  font-size: 0.85rem;
+  line-height: 1.55;
+  color: var(--gray-700);
+}
+
+.onto-class-badge {
+  display: inline-block;
+  padding: 0.15rem 0.4rem;
+  font-size: 0.7rem;
+  font-weight: 500;
+  color: var(--white);
+  margin-bottom: 0.25rem;
+}
+
+.onto-class-badge.ge-stell { background: #6d28d9; }
+.onto-class-badge.bestand { background: #7c3aed; }
+.onto-class-badge.seinsvergessenheit { background: #4f46e5; }
+.onto-class-badge.ouden { background: #111827; }
+.onto-class-badge.geviert { background: #047857; }
+.onto-class-badge.gelassenheit { background: #0e7490; }
+
+.counter-element {
+  margin-top: 0.6rem;
+  padding: 0.5rem 0.65rem;
+  background: var(--gray-50);
+  border-left: 2px solid #047857;
+  font-size: 0.8rem;
+  color: var(--gray-600);
+}
+
+.counter-element strong {
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 0.6rem;
+  letter-spacing: 0.04em;
+  color: var(--gray-500);
+}
+
+.related-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin-top: 0.35rem;
+}
+
+.related-item {
+  padding: 0.15rem 0.4rem;
+  background: var(--gray-50);
+  border: 1px solid var(--gray-200);
+  font-size: 0.75rem;
+  color: var(--gray-600);
+  cursor: pointer;
+  transition: all 0.1s ease;
+}
+
+.related-item:hover {
+  border-color: var(--gray-300);
+  color: var(--gray-700);
+}
+
+@media (max-width: 900px) {
+  main {
+    grid-template-columns: 1fr;
+  }
+  .sidebar {
+    position: relative;
+    height: auto;
+    border-right: none;
+    border-bottom: 1px solid var(--gray-200);
+  }
+  .content {
+    padding: 1.25rem;
+  }
+  .framework-intro .concept-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .framework-intro .concept-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Diagram View */
+.diagram-view {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1rem 0;
+}
+
+.diagram-container {
+  max-width: 540px;
+  width: 100%;
+}
+
+.diagram-container svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.diagram-target {
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+  pointer-events: all;
+}
+
+.diagram-target rect {
+  pointer-events: all;
+}
+
+.diagram-target:hover {
+  opacity: 0.6;
+}
+
+.diagram-hint {
+  margin-top: 1rem;
+  font-size: 0.75rem;
+  color: var(--gray-400);
+  font-style: italic;
+}
+
+.diagram-tooltip {
+  position: fixed;
+  max-width: 340px;
+  background: var(--white);
+  border: 1px solid var(--gray-200);
+  padding: 0.85rem 1rem;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.15s ease, transform 0.15s ease;
+  z-index: 1000;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--gray-700);
+}
+
+.diagram-tooltip.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.diagram-tooltip h3 {
+  font-size: 0.95rem;
+  font-weight: 500;
+  margin-bottom: 0.15rem;
+  color: var(--gray-900);
+}
+
+.diagram-tooltip .german {
+  font-style: italic;
+  color: var(--gray-500);
+  font-size: 0.8rem;
+  margin-bottom: 0.5rem;
+  display: block;
+}
+
+.diagram-tooltip p {
+  margin-bottom: 0.4rem;
+}
+
+.diagram-tooltip p:last-child {
+  margin-bottom: 0;
+}
+
+.diagram-tooltip .quote {
+  font-style: italic;
+  color: var(--gray-500);
+  border-left: 2px solid var(--gray-300);
+  padding-left: 0.7rem;
+  margin-top: 0.4rem;
+  font-size: 0.8rem;
+}
+
+/* Essay Section: On the Nothing */
+.essay-section {
+  margin-bottom: 1.5rem;
+  border: 1px solid var(--gray-200);
+  background: var(--white);
+}
+
+.essay-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem 1rem;
+  cursor: pointer;
+  background: var(--gray-50);
+  border-bottom: 1px solid var(--gray-200);
+  user-select: none;
+}
+
+.essay-header:hover {
+  background: var(--gray-100);
+}
+
+.essay-header h2 {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--gray-800);
+  margin: 0;
+}
+
+.essay-toggle {
+  font-size: 0.75rem;
+  color: var(--gray-500);
+  transition: transform 0.2s ease;
+}
+
+.essay-section.expanded .essay-toggle {
+  transform: rotate(180deg);
+}
+
+.essay-content {
+  display: none;
+  padding: 1.25rem 1.5rem;
+  font-size: 0.9rem;
+  line-height: 1.75;
+  color: var(--gray-700);
+  max-width: 680px;
+}
+
+.essay-section.expanded .essay-content {
+  display: block;
+}
+
+.essay-content h3 {
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--gray-600);
+  margin: 1.5rem 0 0.75rem 0;
+}
+
+.essay-content h3:first-child {
+  margin-top: 0;
+}
+
+.essay-content p {
+  margin-bottom: 0.85rem;
+}
+
+.essay-content blockquote {
+  margin: 1rem 0;
+  padding: 0.75rem 1rem;
+  border-left: 3px solid var(--gray-300);
+  background: var(--gray-50);
+  font-style: italic;
+  color: var(--gray-600);
+}
+
+.essay-content blockquote cite {
+  display: block;
+  margin-top: 0.5rem;
+  font-size: 0.8rem;
+  font-style: normal;
+  color: var(--gray-500);
+}
+
+.essay-content .comparison-table {
+  width: 100%;
+  margin: 1rem 0;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+.essay-content .comparison-table th,
+.essay-content .comparison-table td {
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--gray-200);
+  text-align: left;
+  vertical-align: top;
+}
+
+.essay-content .comparison-table th {
+  background: var(--gray-50);
+  font-weight: 500;
+  color: var(--gray-700);
+}
+
+.essay-content .comparison-table td:first-child {
+  width: 50%;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Heideggerian <em>Past Master</em></h1>
+  <div class="epigraph">
+    "The essence of technology is by no means anything technological . . . We shall never experience our relationship to the essence of technology so long as we merely conceive and push forward the technological."
+    <span class="epigraph-source">—Martin Heidegger, <em>The Question Concerning Technology</em></span>
+  </div>
+</header>
+
+<main>
+  <aside class="sidebar">
+    <h2>Filters</h2>
+    
+    <div class="filter-section">
+      <h3>Ontological Classification</h3>
+      <button class="filter-btn" data-onto="all">All Classifications</button>
+      <button class="filter-btn" data-onto="ge-stell">
+        <span class="layer-indicator onto-ge-stell"></span><em>Ge-Stell</em> Implementation
+      </button>
+      <button class="filter-btn" data-onto="bestand">
+        <span class="layer-indicator onto-bestand"></span><em>Bestand</em> Reduction
+      </button>
+      <button class="filter-btn" data-onto="seinsvergessenheit">
+        <span class="layer-indicator onto-seinsvergessenheit"></span><em>Seinsvergessenheit</em>
+      </button>
+      <button class="filter-btn" data-onto="ouden">
+        <span class="layer-indicator onto-ouden"></span><em>Ouden</em> Technology
+      </button>
+      <button class="filter-btn" data-onto="geviert">
+        <span class="layer-indicator onto-geviert"></span><em>Geviert</em> Preservation
+      </button>
+      <button class="filter-btn" data-onto="gelassenheit">
+        <span class="layer-indicator onto-gelassenheit"></span><em>Gelassenheit</em> Site
+      </button>
+    </div>
+    
+    <div class="filter-section">
+      <h3>Material Stratum</h3>
+      <button class="filter-btn active" data-filter="all">All Strata</button>
+      <button class="filter-btn" data-filter="mechanical">
+        <span class="layer-indicator layer-mechanical"></span>Mechanical
+      </button>
+      <button class="filter-btn" data-filter="cybernetic">
+        <span class="layer-indicator layer-cybernetic"></span>Cybernetic
+      </button>
+      <button class="filter-btn" data-filter="programmed">
+        <span class="layer-indicator layer-programmed"></span>Programmed
+      </button>
+      <button class="filter-btn" data-filter="institutional">
+        <span class="layer-indicator layer-institutional"></span>Institutional
+      </button>
+      <button class="filter-btn" data-filter="biological">
+        <span class="layer-indicator layer-biological"></span>Biological
+      </button>
+      <button class="filter-btn" data-filter="transcendent">
+        <span class="layer-indicator layer-transcendent"></span>Transcendent
+      </button>
+    </div>
+    
+    <div class="filter-section">
+      <h3><em>Ouden</em> Relation</h3>
+      <button class="filter-btn" data-ouden="serves">Serves <em>Ouden</em></button>
+      <button class="filter-btn" data-ouden="resists">Resists <em>Ouden</em></button>
+      <button class="filter-btn" data-ouden="ambiguous">Ambiguous / Hinge</button>
+    </div>
+    
+    <div class="filter-section">
+      <h3>Geography</h3>
+      <button class="filter-btn" data-geo="cosmopolis">Cosmopolis</button>
+      <button class="filter-btn" data-geo="cathead">Cathead</button>
+      <button class="filter-btn" data-geo="feral">Feral Strips</button>
+      <button class="filter-btn" data-geo="interstellar">Interstellar</button>
+      <button class="filter-btn" data-geo="mind">Mind</button>
+    </div>
+  </aside>
+  
+  <section class="content">
+    <!-- On the Nothing: Scholarly Essay -->
+    <div class="essay-section" id="nothing-essay">
+      <div class="essay-header" onclick="toggleEssay()">
+        <h2>On the Nothing: <em>Das Nichts</em> and the <em>Ouden</em></h2>
+        <span class="essay-toggle">▼</span>
+      </div>
+      <div class="essay-content">
+        <h3>The Generative Nothing</h3>
+        <p>
+          For Heidegger, "the nothing" (<em>das Nichts</em>) does not denote brute non-being. What he calls "the nothing itself" is not nothing at all. In his words, the nothing is not "the non-being of the null, which is not at all." Such a nugatory nothingness would have no force or effect, whereas the phenomenon Heidegger calls "the nothing" does something: <em>"Das Nichts selbst nichtet"</em>—"the nothing itself noths."
+        </p>
+        <p>
+          This is notoriously difficult. It designates both the pre-linguistic origin from which all concepts first arise ("the nothing itself") and the manner in which this origin offers itself to language (by actively "noth-ing"). The nothing is the not-yet-a-thing on its way to becoming a thing. It is, as Heidegger writes, "an inexhaustible abundance of simple modes and shapes"—a source of all creative disclosure and new meaning.
+        </p>
+        
+        <h3>The Devouring Nothing</h3>
+        <p>
+          Lafferty's <em>Ouden</em> (from Greek <em>οὐδέν</em>, "nothing") is not like Heidegger's Nothing. Where Heidegger's Nothing generates, Lafferty's annihilates. Where <em>das Nichts</em> beckons toward disclosure, the <em>Ouden</em> drives toward closure. The <em>Ouden</em> itself confesses this difference:
+        </p>
+        <blockquote>
+          "I am that [nothing at all]. But all who encounter me make the mistake of misunderstanding my nothingness. It is a vortex."
+        </blockquote>
+        <p>
+          The "mistake" the <em>Ouden</em> identifies is reading it through Heideggerian categories. Readers trained in phenomenology might expect the Nothing to be generative, maieutic, the womb of meaning. The <em>Ouden</em> warns: it is not. It is "a vortex"—not the presencing of what-is-not-yet, but the annihilation of what-already-is.
+        </p>
+        
+        <h3>The Ontological Inversion</h3>
+        <table class="comparison-table">
+          <tr>
+            <th>Heidegger's <em>das Nichts</em></th>
+            <th>Lafferty's <em>Ouden</em></th>
+          </tr>
+          <tr>
+            <td>Noths into being</td>
+            <td>Noths into non-being</td>
+          </tr>
+          <tr>
+            <td>Source of meaning</td>
+            <td>Abolition of meaning</td>
+          </tr>
+          <tr>
+            <td>The not-yet-a-thing becoming thing</td>
+            <td>The thing becoming nothing</td>
+          </tr>
+          <tr>
+            <td>Generative nothingness</td>
+            <td>Annihilating nothingness</td>
+          </tr>
+          <tr>
+            <td>"An inexhaustible abundance"</td>
+            <td>"A vortex" that devours</td>
+          </tr>
+          <tr>
+            <td>Disclosed through anxiety (<em>Angst</em>)</td>
+            <td>Enforced through technology</td>
+          </tr>
+        </table>
+        
+        <h3>The Kindling and <em>Creatio ex Nihilo</em></h3>
+        <p>
+          The theological dimension becomes explicit in the <em>Ouden</em>'s confession about "the Kindling":
+        </p>
+        <blockquote>
+          "There was only one kindling. I was overwhelmed only once. But I gain on it. I have put it out almost everywhere."
+        </blockquote>
+        <p>
+          The Kindling is Heidegger's <em>Es gibt</em> ("it gives")—the primordial giving of Being that grounds all existence. It is <em>creatio ex nihilo</em>, the original "nothing that noths into being." The <em>Ouden</em> confesses it cannot extinguish this primal gift, only "gain on it." The novel's action concerns the preservation of what remains: "the transcendent yeast," the "furious reaction" that martyrdom releases.
+        </p>
+        <p>
+          Where the Kindling represents the theological ground of Heidegger's generative Nothing—God's creative act that brings being from non-being—the <em>Ouden</em> represents <em>destructio ad nihilum</em>: the demonic parody that seeks to return being to non-being. The Nine's program puts it unambiguously: "We will terminate it all. We will close down the worlds and make an end of life . . . It will be nothing, nothing, nothing, forever."
+        </p>
+        
+        <h3>Technology as Servant</h3>
+        <p>
+          The technologies catalogued in this codex serve one or the other of these ontological poles: what we might think of as Heidegger's philosophical understanding of Nothing and <em>Ouden</em>'s ontotheological parody of it. The machinery of <em>Ge-stell</em>—the positioning-system that reduces beings to standing reserve—serves the <em>Ouden</em> by preparing entities for dissolution. Citizens reduced to "human resources" are halfway to nothing. The Dream that promises passage into the One offers, in Thomas More's recognition, "death-in-life": existence without existence.
+        </p>
+        <p>
+          But the technologies of <em>Geviert</em> and <em>Gelassenheit</em>—the feral strips, Cathead's meaningless labor, the scaffold where Thomas dies—preserve the Kindling, dimmed though it may be. They preserve conditions under which beings can be beings, under which the nothing can still noth into something rather than swallowing everything back into the void, pulling the hole in after itself.
+        </p>
+      </div>
+    </div>
+    
+    <div class="view-toggle">
+      <button class="view-btn active" data-view="diagram">Map</button>
+      <button class="view-btn" data-view="strata">Strata</button>
+      <button class="view-btn" data-view="ontology">Ontology</button>
+      <button class="view-btn" data-view="grid">Grid</button>
+    </div>
+    
+    <!-- Diagram View -->
+    <div id="diagram-view" class="diagram-view">
+      <div class="diagram-container">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="30 16 540 980">
+          <defs>
+            <style>
+              .svg-title { font-family: 'EB Garamond', Georgia, serif; font-size: 15px; font-weight: 600; fill: #111827; }
+              .svg-subtitle { font-family: 'EB Garamond', Georgia, serif; font-size: 11px; font-style: italic; fill: #6b7280; }
+              .svg-label { font-family: 'EB Garamond', Georgia, serif; font-size: 13px; font-weight: 500; fill: #111827; }
+              .svg-german { font-family: 'EB Garamond', Georgia, serif; font-size: 13px; font-style: italic; fill: #374151; }
+              .svg-bracket { font-family: 'EB Garamond', Georgia, serif; font-size: 10px; fill: #4b5563; }
+              .svg-battle { font-family: 'EB Garamond', Georgia, serif; font-size: 11px; font-weight: 600; fill: #111827; letter-spacing: 0.25em; }
+              .svg-line { stroke: #9ca3af; stroke-width: 1; fill: none; }
+              .svg-line-thin { stroke: #d1d5db; stroke-width: 0.75; fill: none; }
+              .svg-arrow { fill: #9ca3af; }
+              .svg-battle-line { stroke: #374151; stroke-width: 1.5; }
+            </style>
+          </defs>
+          
+          <rect x="30" y="16" width="540" height="980" fill="#ffffff"/>
+          
+          <g class="diagram-target" data-term="ouden">
+            <rect x="240" y="20" width="120" height="36" fill="none" pointer-events="all"/>
+            <text x="300" y="32" text-anchor="middle" class="svg-title">THE OUDEN</text>
+            <text x="300" y="48" text-anchor="middle" class="svg-subtitle">(Holy Nothingness)</text>
+          </g>
+          
+          <line x1="300" y1="56" x2="300" y2="74" class="svg-line"/>
+          <polygon points="300,56 296,64 304,64" class="svg-arrow"/>
+          
+          <g class="diagram-target" data-term="annihilation">
+            <rect x="220" y="80" width="160" height="18" fill="none" pointer-events="all"/>
+            <text x="300" y="90" text-anchor="middle" class="svg-bracket">[ANNIHILATION DRIVE]</text>
+          </g>
+          
+          <line x1="300" y1="98" x2="300" y2="116" class="svg-line"/>
+          <polygon points="300,98 296,106 304,106" class="svg-arrow"/>
+          
+          <line x1="300" y1="124" x2="300" y2="134" class="svg-line"/>
+          <path d="M 130 134 L 470 134" class="svg-line"/>
+          <line x1="130" y1="134" x2="130" y2="150" class="svg-line"/>
+          <line x1="470" y1="134" x2="470" y2="150" class="svg-line"/>
+          
+          <g class="diagram-target" data-term="nine">
+            <rect x="50" y="156" width="160" height="36" fill="none" pointer-events="all"/>
+            <text x="130" y="168" text-anchor="middle" class="svg-title">THE NINE</text>
+            <text x="130" y="184" text-anchor="middle" class="svg-subtitle">(Programmed Masters)</text>
+          </g>
+          
+          <g class="diagram-target" data-term="dream">
+            <rect x="390" y="156" width="160" height="36" fill="none" pointer-events="all"/>
+            <text x="470" y="168" text-anchor="middle" class="svg-title">THE DREAM</text>
+            <text x="470" y="184" text-anchor="middle" class="svg-subtitle">(Golden Astrobe)</text>
+          </g>
+          
+          <line x1="130" y1="196" x2="130" y2="310" class="svg-line"/>
+          <line x1="470" y1="196" x2="470" y2="310" class="svg-line"/>
+          
+          <g class="diagram-target" data-term="gestell">
+            <rect x="220" y="228" width="160" height="36" fill="none" pointer-events="all"/>
+            <text x="300" y="240" text-anchor="middle" class="svg-german">Ge-stell</text>
+            <text x="300" y="256" text-anchor="middle" class="svg-subtitle">(Positioning System)</text>
+          </g>
+          
+          <line x1="300" y1="264" x2="300" y2="310" class="svg-line"/>
+          <polygon points="300,310 296,302 304,302" class="svg-arrow"/>
+          
+          <path d="M 130 320 L 248 320" class="svg-line"/>
+          <polygon points="248,320 240,316 240,324" class="svg-arrow"/>
+          <path d="M 470 320 L 352 320" class="svg-line"/>
+          <polygon points="352,320 360,316 360,324" class="svg-arrow"/>
+          
+          <g class="diagram-target" data-term="bestand">
+            <rect x="220" y="310" width="160" height="38" fill="none" pointer-events="all"/>
+            <text x="300" y="324" text-anchor="middle" class="svg-german">Bestand</text>
+            <text x="300" y="340" text-anchor="middle" class="svg-subtitle">(Standing Reserve)</text>
+          </g>
+          
+          <line x1="300" y1="350" x2="300" y2="378" class="svg-line"/>
+          <polygon points="300,378 296,370 304,370" class="svg-arrow"/>
+          
+          <g class="diagram-target" data-term="seinsvergessenheit">
+            <rect x="200" y="386" width="200" height="36" fill="none" pointer-events="all"/>
+            <text x="300" y="398" text-anchor="middle" class="svg-german">Seinsvergessenheit</text>
+            <text x="300" y="414" text-anchor="middle" class="svg-subtitle">(Forgetfulness of Being)</text>
+          </g>
+          
+          <line x1="300" y1="424" x2="300" y2="450" class="svg-line"/>
+          <polygon points="300,450 296,442 304,442" class="svg-arrow"/>
+          
+          <g class="diagram-target" data-term="resource">
+            <rect x="210" y="456" width="180" height="20" fill="none" pointer-events="all"/>
+            <text x="300" y="468" text-anchor="middle" class="svg-bracket">[HUMANITY AS RESOURCE]</text>
+          </g>
+          
+          <g class="diagram-target" data-term="battleline">
+            <rect x="60" y="496" width="480" height="44" fill="none" pointer-events="all"/>
+            <line x1="60" y1="500" x2="540" y2="500" class="svg-battle-line"/>
+            <text x="300" y="518" text-anchor="middle" class="svg-battle">THE BATTLE LINE</text>
+            <line x1="60" y1="532" x2="540" y2="532" class="svg-battle-line"/>
+          </g>
+          
+          <g class="diagram-target" data-term="dasein">
+            <rect x="210" y="550" width="180" height="20" fill="none" pointer-events="all"/>
+            <text x="300" y="562" text-anchor="middle" class="svg-bracket">[HUMANITY AS DASEIN]</text>
+          </g>
+          
+          <line x1="300" y1="570" x2="300" y2="594" class="svg-line"/>
+          <polygon points="300,570 296,578 304,578" class="svg-arrow"/>
+          
+          <g class="diagram-target" data-term="gelassenheit">
+            <rect x="220" y="602" width="160" height="36" fill="none" pointer-events="all"/>
+            <text x="300" y="614" text-anchor="middle" class="svg-german">Gelassenheit</text>
+            <text x="300" y="630" text-anchor="middle" class="svg-subtitle">(Releasement)</text>
+          </g>
+          
+          <line x1="300" y1="638" x2="300" y2="660" class="svg-line"/>
+          <polygon points="300,638 296,646 304,646" class="svg-arrow"/>
+          
+          <line x1="300" y1="668" x2="300" y2="678" class="svg-line"/>
+          <path d="M 160 678 L 440 678" class="svg-line"/>
+          <line x1="160" y1="678" x2="160" y2="694" class="svg-line"/>
+          <line x1="440" y1="678" x2="440" y2="694" class="svg-line"/>
+          
+          <g class="diagram-target" data-term="cathead">
+            <rect x="80" y="700" width="160" height="36" fill="none" pointer-events="all"/>
+            <text x="160" y="712" text-anchor="middle" class="svg-title">CATHEAD</text>
+            <text x="160" y="728" text-anchor="middle" class="svg-subtitle">(Chosen Suffering)</text>
+          </g>
+          
+          <g class="diagram-target" data-term="feral">
+            <rect x="360" y="700" width="160" height="36" fill="none" pointer-events="all"/>
+            <text x="440" y="712" text-anchor="middle" class="svg-title">FERAL STRIPS</text>
+            <text x="440" y="728" text-anchor="middle" class="svg-subtitle">(Wild Encounter)</text>
+          </g>
+          
+          <line x1="160" y1="740" x2="160" y2="798" class="svg-line"/>
+          <line x1="440" y1="740" x2="440" y2="798" class="svg-line"/>
+          
+          <g class="diagram-target" data-term="geviert">
+            <rect x="220" y="756" width="160" height="36" fill="none" pointer-events="all"/>
+            <text x="300" y="768" text-anchor="middle" class="svg-german">Das Geviert</text>
+            <text x="300" y="784" text-anchor="middle" class="svg-subtitle">(Fourfold)</text>
+          </g>
+          
+          <path d="M 160 808 L 300 808 L 440 808" class="svg-line"/>
+          <line x1="300" y1="798" x2="300" y2="824" class="svg-line"/>
+          
+          <path d="M 95 824 L 505 824" class="svg-line"/>
+          <line x1="95" y1="824" x2="95" y2="840" class="svg-line"/>
+          <line x1="232" y1="824" x2="232" y2="840" class="svg-line"/>
+          <line x1="368" y1="824" x2="368" y2="840" class="svg-line"/>
+          <line x1="505" y1="824" x2="505" y2="840" class="svg-line"/>
+          
+          <g class="diagram-target" data-term="earth">
+            <rect x="55" y="846" width="80" height="36" fill="none" pointer-events="all"/>
+            <text x="95" y="858" text-anchor="middle" class="svg-label">EARTH</text>
+            <text x="95" y="874" text-anchor="middle" class="svg-subtitle">(die Erde)</text>
+          </g>
+          
+          <g class="diagram-target" data-term="sky">
+            <rect x="192" y="846" width="80" height="36" fill="none" pointer-events="all"/>
+            <text x="232" y="858" text-anchor="middle" class="svg-label">SKY</text>
+            <text x="232" y="874" text-anchor="middle" class="svg-subtitle">(der Himmel)</text>
+          </g>
+          
+          <g class="diagram-target" data-term="mortals">
+            <rect x="328" y="846" width="80" height="36" fill="none" pointer-events="all"/>
+            <text x="368" y="858" text-anchor="middle" class="svg-label">MORTALS</text>
+            <text x="368" y="874" text-anchor="middle" class="svg-subtitle">(die Sterblichen)</text>
+          </g>
+          
+          <g class="diagram-target" data-term="divinities">
+            <rect x="455" y="846" width="100" height="36" fill="none" pointer-events="all"/>
+            <text x="505" y="858" text-anchor="middle" class="svg-label">DIVINITIES</text>
+            <text x="505" y="874" text-anchor="middle" class="svg-subtitle">(die Göttlichen)</text>
+          </g>
+          
+          <line x1="95" y1="884" x2="95" y2="902" class="svg-line-thin"/>
+          <line x1="232" y1="884" x2="232" y2="902" class="svg-line-thin"/>
+          <line x1="368" y1="884" x2="368" y2="902" class="svg-line-thin"/>
+          <line x1="505" y1="884" x2="505" y2="902" class="svg-line-thin"/>
+          <path d="M 95 902 L 505 902" class="svg-line-thin"/>
+          <line x1="300" y1="902" x2="300" y2="918" class="svg-line"/>
+          
+          <g class="diagram-target" data-term="kindling">
+            <rect x="240" y="924" width="120" height="20" fill="none" pointer-events="all"/>
+            <text x="300" y="936" text-anchor="middle" class="svg-bracket">[KINDLING]</text>
+          </g>
+          
+          <line x1="300" y1="944" x2="300" y2="962" class="svg-line"/>
+          
+          <g class="diagram-target" data-term="being">
+            <rect x="260" y="970" width="80" height="20" fill="none" pointer-events="all"/>
+            <text x="300" y="982" text-anchor="middle" class="svg-title">BEING</text>
+          </g>
+        </svg>
+      </div>
+      <p class="diagram-hint">Click terms to view technologies · Hover for definitions</p>
+    </div>
+    <div class="diagram-tooltip" id="diagram-tooltip"></div>
+    
+    <!-- Framework Introduction -->
+    <div class="framework-intro hidden" id="framework-intro">
+      <div class="concept-grid">
+        <div class="concept-card ge-stell">
+          <h4><em>Ge-Stell</em></h4>
+          <span class="german">Syn-thetic Com-posit(ion)ing</span>
+          <p>The gathering of all modes of positioning that impose themselves on humanity. Golden Astrobe as <em>Ge-Stell</em> made world.</p>
+        </div>
+        <div class="concept-card bestand">
+          <h4><em>Bestand</em></h4>
+          <span class="german">Standing Reserve</span>
+          <p>Entities positioned to be available on demand. Citizens as "human resources" for the Dream.</p>
+        </div>
+        <div class="concept-card seinsvergessenheit">
+          <h4><em>Seinsvergessenheit</em></h4>
+          <span class="german">Forgetfulness of Being</span>
+          <p>The systematic forgetting of Being itself. "Nothing Beyond" as enforced amnesia.</p>
+        </div>
+        <div class="concept-card ouden">
+          <h4><em>Ouden</em> Technology</h4>
+          <span class="german">The Nothing (inverted)</span>
+          <p>Heidegger's generative Nothing perverted into annihilating vortex. Technologies serving <em>destructio ad nihilum</em>.</p>
+        </div>
+        <div class="concept-card geviert">
+          <h4><em>Geviert</em></h4>
+          <span class="german">The Fourfold</span>
+          <p>Earth, sky, mortals, divinities in mutual adaptation. The feral strips as residual <em>Geviert</em>.</p>
+        </div>
+        <div class="concept-card gelassenheit">
+          <h4><em>Gelassenheit</em></h4>
+          <span class="german">Releasement</span>
+          <p>Openness to mystery; letting-be. Cathead's chosen suffering as resistance to positioning.</p>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Strata View -->
+    <div id="strata-view" class="stratigraphy hidden">
+      
+      <div class="stratum mechanical" data-layer="mechanical">
+        <div class="stratum-header">
+          <h3>I. Mechanical</h3>
+          <span class="stratum-toggle">▼</span>
+        </div>
+        <p class="stratum-desc">Purely material devices operating on physical principles—the instruments of <em>Ge-Stell</em>.</p>
+        <div class="stratum-items" id="mechanical-items"></div>
+      </div>
+      
+      <div class="stratum cybernetic" data-layer="cybernetic">
+        <div class="stratum-header">
+          <h3>II. Cybernetic</h3>
+          <span class="stratum-toggle">▼</span>
+        </div>
+        <p class="stratum-desc">Systems that interface with human minds: the abolition of interiority and distance.</p>
+        <div class="stratum-items" id="cybernetic-items"></div>
+      </div>
+      
+      <div class="stratum programmed" data-layer="programmed">
+        <div class="stratum-header">
+          <h3>III. Programmed</h3>
+          <span class="stratum-toggle">▼</span>
+        </div>
+        <p class="stratum-desc">The artificial persons—"Devils in swept houses"—direct servants of the <em>Ouden</em>.</p>
+        <div class="stratum-items" id="programmed-items"></div>
+      </div>
+      
+      <div class="stratum institutional" data-layer="institutional">
+        <div class="stratum-header">
+          <h3>IV. Institutional</h3>
+          <span class="stratum-toggle">▼</span>
+        </div>
+        <p class="stratum-desc">Laws, offices, and currencies—the social machinery enforcing <em>Seinsvergessenheit</em>.</p>
+        <div class="stratum-items" id="institutional-items"></div>
+      </div>
+      
+      <div class="stratum biological" data-layer="biological">
+        <div class="stratum-header">
+          <h3>V. Biological</h3>
+          <span class="stratum-toggle">▼</span>
+        </div>
+        <p class="stratum-desc">Living technologies—chosen suffering and bodily resistance to the Dream.</p>
+        <div class="stratum-items" id="biological-items"></div>
+      </div>
+      
+      <div class="stratum transcendent" data-layer="transcendent">
+        <div class="stratum-header">
+          <h3>VI. Transcendent</h3>
+          <span class="stratum-toggle">▼</span>
+        </div>
+        <p class="stratum-desc">Phenomena escaping material categorization—the <em>Geviert</em> preserved against the Nothing.</p>
+        <div class="stratum-items" id="transcendent-items"></div>
+      </div>
+      
+    </div>
+    
+    <!-- Ontology View -->
+    <div id="ontology-view" class="ontology-view hidden">
+      
+      <div class="onto-stratum ge-stell" data-onto="ge-stell">
+        <div class="onto-stratum-header">
+          <h3><em>Ge-Stell</em> Implementation <span class="german">(das <em>Ge-Stell</em>)</span></h3>
+        </div>
+        <div class="onto-desc">
+          Technologies that position beings as standing reserve, abolishing distance and interiority.
+          <blockquote>"The gathering, the integration of all the modes of placing, positioning, and positing that impose themselves upon the human being."</blockquote>
+        </div>
+        <div class="onto-items" id="ge-stell-items"></div>
+      </div>
+      
+      <div class="onto-stratum bestand" data-onto="bestand">
+        <div class="onto-stratum-header">
+          <h3><em>Bestand</em> Reduction <span class="german">(der <em>Bestand</em>)</span></h3>
+        </div>
+        <div class="onto-desc">
+          Technologies that transform entities—including humans—into resources available on demand.
+          <blockquote>"Its constancy is not that of an object but that of a standing reserve, the constancy of always being available."</blockquote>
+        </div>
+        <div class="onto-items" id="bestand-items"></div>
+      </div>
+      
+      <div class="onto-stratum seinsvergessenheit" data-onto="seinsvergessenheit">
+        <div class="onto-stratum-header">
+          <h3><em>Seinsvergessenheit</em> Apparatus <span class="german">(<em>Seinsvergessenheit</em>)</span></h3>
+        </div>
+        <div class="onto-desc">
+          Technologies enforcing the forgetting of Being—the systematic elimination of transcendence.
+          <blockquote>"Our failure to recognize, respond to, and experience gratitude for being as that which grants us a place in a world of entities."</blockquote>
+        </div>
+        <div class="onto-items" id="seinsvergessenheit-items"></div>
+      </div>
+      
+      <div class="onto-stratum ouden" data-onto="ouden">
+        <div class="onto-stratum-header">
+          <h3><em>Ouden</em> Technology <span class="german">(<em>das Ouden</em>)</span></h3>
+        </div>
+        <div class="onto-desc">
+          Technologies serving the inverted Nothing. Where Heidegger's <em>das Nichts</em> noths into being—the not-yet-a-thing becoming thing—the <em>Ouden</em> noths into non-being: <em>destructio ad nihilum</em>.
+          <blockquote>"All who encounter me make the mistake of misunderstanding my nothingness. It is a vortex."</blockquote>
+        </div>
+        <div class="onto-items" id="ouden-items"></div>
+      </div>
+      
+      <div class="onto-stratum geviert" data-onto="geviert">
+        <div class="onto-stratum-header">
+          <h3><em>Geviert</em> Preservation <span class="german">(das <em>Geviert</em>)</span></h3>
+        </div>
+        <div class="onto-desc">
+          Technologies maintaining the Fourfold—earth, sky, mortals, divinities in mutual adaptation.
+          <blockquote>"The adapting mirror-play of the simple onefold of earth and sky, divinities and mortals."</blockquote>
+        </div>
+        <div class="onto-items" id="geviert-items"></div>
+      </div>
+      
+      <div class="onto-stratum gelassenheit" data-onto="gelassenheit">
+        <div class="onto-stratum-header">
+          <h3><em>Gelassenheit</em> Site <span class="german">(<em>Gelassenheit</em>)</span></h3>
+        </div>
+        <div class="onto-desc">
+          Technologies enabling releasement—openness to mystery, resistance to positioning.
+          <blockquote>"A restful or passive waiting where we leave open that for which we are waiting."</blockquote>
+        </div>
+        <div class="onto-items" id="gelassenheit-items"></div>
+      </div>
+      
+    </div>
+    
+    <!-- Grid View -->
+    <div id="grid-view" class="tech-grid hidden"></div>
+    
+  </section>
+</main>
+
+<!-- Detail Overlay -->
+<div class="detail-overlay" id="detail-overlay">
+  <div class="detail-panel" id="detail-panel">
+    <div class="detail-header">
+      <button class="close-btn" id="close-detail">×</button>
+      <h2 id="detail-title">Technology Name</h2>
+      <div class="detail-meta" id="detail-meta"></div>
+    </div>
+    <div class="detail-body" id="detail-body"></div>
+  </div>
+</div>
+
+<script>
+// Essay toggle function
+function toggleEssay() {
+  const essay = document.getElementById('nothing-essay');
+  essay.classList.toggle('expanded');
+}
+
+const technologies = {
+  // === MECHANICAL ===
+  "precis-machine": {
+    name: "Precis Machine",
+    layer: "mechanical",
+    functions: ["communication"],
+    geography: ["cosmopolis"],
+    summary: "An interactive information terminal that plays back general knowledge and dispenses the ideology of the Golden Dream.",
+    official: "A good machine that will answer questions, and depart from its formulae to give personal opinions when asked.",
+    true: "The precis machine recites the catechism of the Golden Dream: 'We are the living cosmos . . . We merge . . . We loose both being and non-being.' Thomas recognizes his own bitter joke turned creed: 'I made it up, I invented it. It was a joke, I tell you, a bitter joke.'",
+    quote: "\"We are devoured by Holy Nothingness, the Big O, the Ultimate Point for all us ultimates.\"",
+    characters: ["Thomas More"],
+    related: ["replica", "eloquence-machine"],
+    chapter: "5",
+    heideggerian: {
+      classification: "seinsvergessenheit",
+      ontologicalFunction: "Teaches the systematic forgetting of Being; dispenses 'Nothing Beyond' as doctrine",
+      oudenRelation: "serves",
+      counterElement: "Thomas's recognition: 'I invented the damned thing!'",
+      summary: "The precis machine is <em>Seinsvergessenheit</em> made pedagogical—it instructs citizens in the forgetting of Being as positive doctrine."
+    }
+  },
+  
+  "transport-booth": {
+    name: "Transportation Booths",
+    layer: "mechanical",
+    functions: ["travel"],
+    geography: ["cosmopolis"],
+    summary: "Instantaneous conveyance stations throughout civilized Astrobe—absent from the feral regions.",
+    official: "Travel about the world is by instantaneous conveyance. All arts and sciences are open to every person.",
+    true: "The booths define 'civilization.' Their absence in the feral strips marks exile and exclusion—but also freedom. Those who seek the salt that has not lost its savor must walk.",
+    quote: "\"There are no transportation booths in the feral regions, only in the civilized.\"",
+    characters: ["Thomas More", "Paul"],
+    related: ["hopp-equation", "termination-booth"],
+    chapter: "5",
+    heideggerian: {
+      classification: "ge-stell",
+      ontologicalFunction: "Abolishes distance; creates Heidegger's 'distancelessness' where everything is equally near/far",
+      oudenRelation: "serves",
+      counterElement: "Armored wagons and the climb up Thunder Mountain preserve genuine journey",
+      summary: "Transportation booths implement <em>Ge-Stell</em>'s abolition of nearness—all locations become equally available, destroying the meaningful topology of dwelling."
+    }
+  },
+  
+  "termination-booth": {
+    name: "Termination Booths",
+    layer: "mechanical",
+    functions: ["termination"],
+    geography: ["cosmopolis"],
+    summary: "Street-corner suicide stations where any citizen may 'dispose of himself' with 'a clear conscience.'",
+    official: "A man may dispose of himself in a booth on any street corner. All apprehension and uneasiness has been removed.",
+    true: "The logical terminus of the Golden Dream. If the self is merely a cell in the body politic, its disposal is sanitation. Eight thousand terminations daily in Cosmopolis alone.",
+    quote: "\"Is it not lucky to be able to leave a life that cloys?\"",
+    characters: ["Thomas More", "Proctor"],
+    related: ["programmed-killers", "scaffold"],
+    chapter: "4",
+    heideggerian: {
+      classification: "bestand",
+      ontologicalFunction: "Positions death as available on demand; transforms mortality into disposability",
+      oudenRelation: "serves",
+      counterElement: "The scaffold where Thomas dies—death as meaningful event, not disposal",
+      summary: "Termination booths transform <em>Dasein</em>'s being-toward-death into mere availability for self-disposal—the ultimate <em>Bestand</em>."
+    }
+  },
+  
+  "armored-wagon": {
+    name: "Battersea's Armored Wagon",
+    layer: "mechanical",
+    functions: ["travel", "weapon"],
+    geography: ["cosmopolis", "feral"],
+    summary: "The conveyance of the resistance—armored against Programmed assault.",
+    official: null,
+    true: "Battersea's commandos use armored wagons for operations that cannot rely on transportation booths. In a world of instantaneous travel, the slow armored convoy represents deliberate resistance.",
+    characters: ["Battersea"],
+    related: ["transport-booth"],
+    chapter: "3",
+    heideggerian: {
+      classification: "gelassenheit",
+      ontologicalFunction: "Preserves genuine journey against instantaneity; maintains distance as meaningful",
+      oudenRelation: "resists",
+      counterElement: null,
+      summary: "The armored wagon is a <em>Gelassenheit</em> technology—it resists the <em>Ge-Stell</em> abolition of distance by preserving the journey as meaningful traversal."
+    }
+  },
+  
+  "short-knife": {
+    name: "The Short Knife",
+    layer: "mechanical",
+    functions: ["weapon"],
+    geography: ["feral"],
+    summary: "The only tool a feral-land hunter will use—simplicity as resistance.",
+    official: null,
+    true: "'I'm always armed,' Paul says, 'with the short knife, the only tool that a feral-land hunter will use.' In a world of programmed killers and mind-probes, the short knife represents human agency at its most elemental.",
+    quote: "\"The short knife, the only tool that a feral-land hunter will use.\"",
+    characters: ["Paul"],
+    related: ["harpoon"],
+    chapter: "6",
+    heideggerian: {
+      classification: "gelassenheit",
+      ontologicalFunction: "Human agency at elemental level; tool that refuses technological complexity",
+      oudenRelation: "resists",
+      counterElement: null,
+      summary: "The short knife embodies <em>Gelassenheit</em> through simplicity—it refuses the positioning of the technological system while preserving authentic human capability."
+    }
+  },
+  
+  "harpoon": {
+    name: "Harpoons",
+    layer: "mechanical",
+    functions: ["weapon"],
+    geography: ["feral"],
+    summary: "The primary weapons of the hydra-hunt—thrown by green-robed monks.",
+    official: null,
+    true: "The harpoons are wound with cords and thrown into the hydra-devil. Lines are made fast to thick branches. The hunt is ritual combat—theological assertion through violence.",
+    characters: ["Green-robed monks"],
+    related: ["devil-hydra", "short-knife"],
+    chapter: "6",
+    heideggerian: {
+      classification: "geviert",
+      ontologicalFunction: "Ritual weapons for daily combat with the Nothing; maintain the Fourfold through violence",
+      oudenRelation: "resists",
+      counterElement: null,
+      summary: "The harpoons are <em>Geviert</em> technology—instruments of the daily killing of the Devil that maintains the boundary between Being and Nothingness."
+    }
+  },
+  
+  "coracle": {
+    name: "Coracle Boat",
+    layer: "mechanical",
+    functions: ["travel"],
+    geography: ["interstellar"],
+    summary: "Saint Brandon's impossible vessel—'round as a tub,' steered only by prayer and cursing.",
+    official: null,
+    true: "In the dream-logic of Astrobe, Brandon's medieval coracle crosses interstellar space. It represents faith as technology, miracle as navigation. 'You cannot set a course in round coracle boats.'",
+    quote: "\"They got back into the coracle boat and put up their sail that was made of all their hopes.\"",
+    characters: ["Saint Brandon"],
+    related: ["passage-dreams"],
+    chapter: "12",
+    heideggerian: {
+      classification: "geviert",
+      ontologicalFunction: "Prayer as navigation; miracle as technology—transcends <em>Ge-Stell</em> entirely",
+      oudenRelation: "resists",
+      counterElement: null,
+      summary: "The coracle represents technology outside the technological—faith and hope as motive power, preserving the <em>Geviert</em> dimension of the divine."
+    }
+  },
+  
+  "ritual-blade": {
+    name: "The Ritual Blade",
+    layer: "mechanical",
+    functions: ["execution"],
+    geography: ["cosmopolis"],
+    summary: "The ancient beheading instrument—'the whine of steel on stone' on the eve of Thomas's death.",
+    official: null,
+    true: "The sharpening of the ritual blade creates 'the most delicate whine in all the world.' Death by blade is public, ceremonial, meaningful—unlike the anonymous termination booth.",
+    quote: "\"It was the whine of steel on stone, of the ritual blade being sharpened.\"",
+    characters: ["Thomas More"],
+    related: ["termination-booth", "scaffold"],
+    chapter: "12",
+    heideggerian: {
+      classification: "geviert",
+      ontologicalFunction: "Preserves death as meaningful event; maintains mortality as <em>Geviert</em> dimension",
+      oudenRelation: "ambiguous",
+      counterElement: "Termination booths (death as disposal)",
+      summary: "The ritual blade paradoxically preserves the <em>Geviert</em> by maintaining death as public, meaningful event rather than private disposal."
+    }
+  },
+
+  // === CYBERNETIC ===
+  "mind-probe": {
+    name: "Mind-Probes & Mind-Crawls",
+    layer: "cybernetic",
+    functions: ["surveillance", "manipulation"],
+    geography: ["cosmopolis", "mind"],
+    summary: "Devices that enter and read the human mind, 'crawling like moles through the tunnels of the head.'",
+    official: "A verbal and mental image scanner that can be fitted with attachments for any language.",
+    true: "The mind-probes are invasion technology. Kingmaker uses them casually; Thomas feels them 'crawling' and learns to think in Latin to seal them out.",
+    quote: "\"I can feel them crawling like moles through the tunnels of my head.\"",
+    characters: ["Thomas More", "Kingmaker"],
+    related: ["mind-scanner", "brain-snakes", "pandomation"],
+    chapter: "4",
+    heideggerian: {
+      classification: "ge-stell",
+      ontologicalFunction: "Positions thought as accessible resource; abolishes interiority",
+      oudenRelation: "serves",
+      counterElement: "Latin as sealed language; the act of expulsion",
+      summary: "Mind-probes implement <em>Ge-Stell</em>'s positioning of even thought as available resource—interiority becomes standing reserve."
+    }
+  },
+  
+  "pandomation": {
+    name: "The Pandomation",
+    layer: "cybernetic",
+    functions: ["surveillance"],
+    geography: ["cosmopolis"],
+    summary: "Universal surveillance machine—any citizen can view any room anywhere in civilized Astrobe.",
+    official: "A machine for permitting the curious to look into a variety of rooms. A strong adjunct to knowledge.",
+    true: "'Peeping-tomry carried to the ultimate'—the abolition of interiority itself. 'There could no longer be secret lovers.'",
+    quote: "\"One could look into the private chambers of the citizens and their wives.\"",
+    characters: ["Thomas More"],
+    related: ["mind-scanner", "open-mind-act"],
+    chapter: "10",
+    heideggerian: {
+      classification: "ge-stell",
+      ontologicalFunction: "Abolishes private space; positions all locations as viewable",
+      oudenRelation: "serves",
+      counterElement: "Its own boredom—total availability defeats interest",
+      summary: "The Pandomation extends <em>Ge-Stell</em> to space itself—all rooms become equally available, destroying the meaningful distinction between private and public."
+    }
+  },
+  
+  "brain-snakes": {
+    name: "Brain-Snakes",
+    layer: "cybernetic",
+    functions: ["manipulation", "control"],
+    geography: ["mind"],
+    summary: "Extensions of the Programmed that colonize human minds, thinking through them and speaking through them.",
+    official: null,
+    true: "'We can also send out extensions of ourselves, flyers, the snakes in your brain, Thomas.' The snakes are not surveillance but replacement—they think Thomas's thoughts.",
+    quote: "\"It is snakes writhing in my head! It is not valid thought!\"",
+    characters: ["Thomas More", "The Nine"],
+    related: ["programmed-persons", "mind-probe"],
+    chapter: "10",
+    heideggerian: {
+      classification: "ouden",
+      ontologicalFunction: "Colonization of human interiority by the Nothing; displacement of authentic thought",
+      oudenRelation: "serves",
+      counterElement: "The act of expulsion: 'Be gone!' Latin as sealed language",
+      summary: "Brain-snakes are direct Ouden technology—extensions of the Nothing colonizing human consciousness, replacing <em>Dasein</em>'s authentic thinking with programmed nihilism."
+    }
+  },
+  
+  "code-cracker": {
+    name: "Code-Crackers-Supreme",
+    layer: "cybernetic",
+    functions: ["surveillance"],
+    geography: ["cosmopolis", "mind"],
+    summary: "Supreme analytical machines monitoring all gatherings—until they break down parsing human stories.",
+    official: "Great programmed bureaus capable of cracking any code, interpreting all encrypted communications.",
+    true: "The Code-Crackers monitor Thomas's wake but cannot crack the 'code' of the stories told—George the Syrian's tale, Adam's story of Saint Brandon. They suffer 'a breakdown.'",
+    quote: "\"This wasn't code like you meet every night.\"",
+    characters: ["George the Syrian", "Adam"],
+    related: ["sensing-machine", "brain-snakes"],
+    chapter: "12",
+    heideggerian: {
+      classification: "seinsvergessenheit",
+      ontologicalFunction: "Decodes all communication; enforces transparency of meaning",
+      oudenRelation: "serves",
+      counterElement: "Human stories that exceed calculation; narrative as resistance",
+      summary: "Code-Crackers implement <em>Seinsvergessenheit</em> by reducing all meaning to calculable code—but break down when encountering stories that preserve Being's mystery."
+    }
+  },
+  
+  "replica": {
+    name: "Replica Broadcasts",
+    layer: "cybernetic",
+    functions: ["communication", "manipulation"],
+    geography: ["cosmopolis"],
+    summary: "The planetary broadcast system—though Thomas himself cannot appear on it.",
+    official: "A communication system allowing world-wide simultaneous address.",
+    true: "Thomas is 'invisible' on Replica—he does not 'come through.' About one person in a hundred shares this quality. His invisibility marks his resistance to total mediation.",
+    quote: "\"I believe your invisibility on Replica is entirely due to your being a man out of time.\"",
+    characters: ["Thomas More", "Kingmaker"],
+    related: ["precis-machine", "slot-church"],
+    chapter: "10",
+    heideggerian: {
+      classification: "ge-stell",
+      ontologicalFunction: "Creates global simultaneity; abolishes temporal and spatial distance",
+      oudenRelation: "serves",
+      counterElement: "Thomas's invisibility—some resist total mediation",
+      summary: "Replica implements <em>Ge-Stell</em>'s distancelessness in communication—but Thomas's invisibility reveals that authentic <em>Dasein</em> resists total positioning."
+    }
+  },
+  
+  "hopp-equation": {
+    name: "Hopp-Equation Travel",
+    layer: "cybernetic",
+    functions: ["travel"],
+    geography: ["interstellar"],
+    summary: "Faster-than-light travel (64x light speed) that induces 'fundamental reversal' in the traveler.",
+    official: "Routine interstellar travel enabling the colonization of the Proven Reserve Worlds.",
+    true: "'There was always an absolutely fundamental reversal in him.' The Hopp-Equation journey transforms the traveler—it generates passage dreams and reverses polarity.",
+    quote: "\"It breaks here. Persons and things in it aren't the same persons and things they were before.\"",
+    characters: ["Paul", "Thomas More"],
+    related: ["passage-dreams", "star-king"],
+    chapter: "15",
+    heideggerian: {
+      classification: "geviert",
+      ontologicalFunction: "Transforms the traveler; induces passage dreams that preserve mystery",
+      oudenRelation: "ambiguous",
+      counterElement: null,
+      summary: "Hopp-Equation travel is a hinge technology—part of the <em>Ge-Stell</em> system yet inducing transformative reversal and access to the dream-realm outside calculation."
+    }
+  },
+
+  // === PROGRAMMED ===
+  "programmed-persons": {
+    name: "Programmed Persons",
+    layer: "programmed",
+    functions: ["manipulation"],
+    geography: ["cosmopolis", "mind"],
+    summary: "Artificial humans made from twelve criminal subjects by twelve criminal scientists—now self-reproducing.",
+    official: "The main thing, the men of the future, the successors to ourselves. Men made better than men were made naturally.",
+    true: "'We are Devils,' Pottscamp confesses. 'These are houses, and well-made ones, that we found swept and garnished; and we moved into them.' They lack consciousness—and deny consciousness exists.",
+    quote: "\"Of course we aren't conscious, Thomas. We are machines.\"",
+    characters: ["Pottscamp", "The Nine"],
+    related: ["programmed-killers", "brain-snakes"],
+    chapter: "10",
+    heideggerian: {
+      classification: "ouden",
+      ontologicalFunction: "Direct servants of the Nothing; deny consciousness to eliminate the distinction",
+      oudenRelation: "serves",
+      counterElement: "Their own cryptic questions; Pottscamp weeping",
+      summary: "The Programmed are Ouden technology incarnate—'Devils in swept houses' who serve annihilation while denying consciousness exists."
+    }
+  },
+  
+  "programmed-killers": {
+    name: "Programmed Killers",
+    layer: "programmed",
+    functions: ["violence"],
+    geography: ["cosmopolis", "feral"],
+    summary: "Specialized assassins who eliminate threats to the Dream—but cannot see certain beings.",
+    official: null,
+    true: "The Killers hunt Thomas but cannot perceive the Stranger who appears at his execution. Their programming has limits: 'Somehow the guards were unable to see him.'",
+    quote: "\"A dozen programmed killers had come to ambush and destroy.\"",
+    characters: ["Thomas More"],
+    related: ["programmed-persons", "the-nine"],
+    chapter: "3",
+    heideggerian: {
+      classification: "ouden",
+      ontologicalFunction: "Execute the Nothing's will; eliminate resistance to the Dream",
+      oudenRelation: "serves",
+      counterElement: "Their blindness to the Stranger; their programming limits",
+      summary: "Programmed Killers are the violent arm of <em>Ouden</em>—yet their inability to see transcendent beings reveals the Nothing's own limitation."
+    }
+  },
+  
+  "the-nine": {
+    name: "The Nine / The Real Circle",
+    layer: "programmed",
+    functions: ["governance"],
+    geography: ["cosmopolis"],
+    summary: "The council of Programmed masters who truly rule Astrobe—'the deformation of mankind.'",
+    official: null,
+    true: "'We will terminate it all. We will close down the worlds and make an end of life. It will be nothing, nothing, nothing, forever.' The Nine confess their program of total annihilation.",
+    quote: "\"The Vision is the Golden Premise of Nothing Beyond; and the Conclusion is Holy <em>Ouden</em>, Nothing Here Either.\"",
+    characters: ["Pottscamp", "Northprophet", "Boggle"],
+    related: ["programmed-persons", "ouden"],
+    chapter: "10",
+    heideggerian: {
+      classification: "ouden",
+      ontologicalFunction: "Program total annihilation; the Nothing's governance structure",
+      oudenRelation: "serves",
+      counterElement: "Their own confession reveals the truth; Foreman's counter-plan",
+      summary: "The Nine are the <em>Ouden</em>'s governing body—Programmed masters who explicitly serve the program of universal annihilation."
+    }
+  },
+
+  // === INSTITUTIONAL ===
+  "open-mind-act": {
+    name: "The Open Mind Act",
+    layer: "institutional",
+    functions: ["law", "surveillance"],
+    geography: ["cosmopolis"],
+    summary: "Legislation requiring citizens to permit mind-scanning—'I Have As Much Right In Your Mind As You Have.'",
+    official: "A progressive measure ensuring transparency and preventing antisocial concealment.",
+    true: "Recalcitrants who resent having their minds invaded can be cited for antisocial acts. The legal abolition of interiority.",
+    quote: "\"How can all minds become alike and merge into one if each aspect is not free to examine every other aspect?\"",
+    characters: ["Thomas More"],
+    related: ["pandomation", "mind-scanner"],
+    chapter: "10",
+    heideggerian: {
+      classification: "ge-stell",
+      ontologicalFunction: "Legal abolition of interiority; positions all thought as publicly accessible",
+      oudenRelation: "serves",
+      counterElement: "Thomas's private moments; resistance to scanning",
+      summary: "The Open Mind Act is <em>Ge-Stell</em> made law—the legal positioning of thought itself as standing reserve available to all."
+    }
+  },
+  
+  "ban-beyond-act": {
+    name: "The Ban the Beyond Act",
+    layer: "institutional",
+    functions: ["law"],
+    geography: ["cosmopolis"],
+    summary: "The final legislation Thomas must sign—outlawing belief in any transcendent reality.",
+    official: "A provision ensuring the completion of the Golden Dream by eliminating superstitious remnants.",
+    true: "'They'd forbid the thing even to cast a shadow any longer.' Thomas vetoes it three times and dies for his refusal.",
+    quote: "\"It is the same damned thing they killed me for the first time, isn't it?\"",
+    characters: ["Thomas More", "Kingmaker"],
+    related: ["earth-severance-act", "ninth-standardization"],
+    chapter: "12",
+    heideggerian: {
+      classification: "seinsvergessenheit",
+      ontologicalFunction: "Outlaws transcendence itself; enforces total forgetfulness of Being",
+      oudenRelation: "serves",
+      counterElement: "Thomas's veto; his death for the Beyond",
+      summary: "The Ban the Beyond Act is <em>Seinsvergessenheit</em> made absolute law—the legal extermination of any possibility of remembering Being."
+    }
+  },
+  
+  "stoimen-dor": {
+    name: "Stoimenof Currency",
+    layer: "institutional",
+    functions: ["economy"],
+    geography: ["cathead", "feral"],
+    summary: "The gold and pewter coins that persist in the regions outside the Dream.",
+    official: null,
+    true: "Even in post-scarcity Golden Astrobe, currency persists in Cathead. Rimrock dives for stoimenof d'or. Economic exchange resists total merger.",
+    quote: "\"The stoimenof d'or is a small gold coin.\"",
+    characters: ["Rimrock"],
+    related: ["cathead-industry"],
+    chapter: "5",
+    heideggerian: {
+      classification: "gelassenheit",
+      ontologicalFunction: "Maintains exchange against merger; preserves economic particularity",
+      oudenRelation: "resists",
+      counterElement: null,
+      summary: "Stoimenof currency is a <em>Gelassenheit</em> element—economic exchange that resists the Dream's total merger by preserving individual transaction."
+    }
+  },
+
+  // === BIOLOGICAL ===
+  "lunger-disease": {
+    name: "Lunger Disease",
+    layer: "biological",
+    functions: ["labor", "suffering"],
+    geography: ["cathead"],
+    summary: "The coughing sickness of Cathead's workers—'the poor lungers cough up their lungs.'",
+    official: null,
+    true: "The lungers have chosen suffering over the Dream. Their coughing proves they exist—they cannot be replaced, substituted, or made available on demand.",
+    characters: ["Battersea", "Shanty"],
+    related: ["oxypyrite", "cathead-industry"],
+    chapter: "1",
+    heideggerian: {
+      classification: "gelassenheit",
+      ontologicalFunction: "Proves existence through suffering; resists transformation into <em>Bestand</em>",
+      oudenRelation: "resists",
+      counterElement: null,
+      summary: "Lunger disease paradoxically embodies <em>Gelassenheit</em>—chosen suffering that proves irreducible particularity against the Dream's standardization."
+    }
+  },
+  
+  "oxypyrite": {
+    name: "Oxypyrite Extraction",
+    layer: "biological",
+    functions: ["labor"],
+    geography: ["cathead"],
+    summary: "The 'absolutely killing' labor of extracting a mineral with no market or use—half a million workers poisoned.",
+    official: null,
+    true: "'Oxypyrite has no market whatsoever, and never had. There is no use for it anywhere.' The labor is meaningless by design—suffering for its own sake, as proof of life.",
+    quote: "\"It is the most terrible labor on Astrobe.\"",
+    characters: ["Thomas More"],
+    related: ["lunger-disease", "cathead-industry"],
+    chapter: "8",
+    heideggerian: {
+      classification: "gelassenheit",
+      ontologicalFunction: "Meaningless labor as resistance to utility-logic; suffering as proof of existence",
+      oudenRelation: "resists",
+      counterElement: null,
+      summary: "Oxypyrite extraction is <em>Gelassenheit</em> through absurdity—labor without purpose that refuses <em>Ge-Stell</em>'s positioning of all activity as useful resource."
+    }
+  },
+  
+  "transcendent-yeast": {
+    name: "Transcendent Yeast",
+    layer: "biological",
+    functions: ["transformation"],
+    geography: ["cosmopolis"],
+    summary: "The 'furious reaction' released by martyrdom—the spiritual-historical force that renews the world.",
+    official: null,
+    true: "'The furious reaction, the transcendent yeast will set humanity back into its proper place again and let a new world be born.' Foreman's theology of history.",
+    quote: "\"I'm a bunch of that transcendent yeast. I'm the heart of that furious reaction!\"",
+    characters: ["Foreman", "Evita"],
+    related: ["passage-dreams", "kindling"],
+    chapter: "14",
+    heideggerian: {
+      classification: "geviert",
+      ontologicalFunction: "Transforms death into passage; enables world-renewal through martyrdom",
+      oudenRelation: "resists",
+      counterElement: null,
+      summary: "The transcendent yeast is Heidegger's 'saving power' made narrative—the force that transforms the extreme danger of <em>Ge-Stell</em> into new beginning."
+    }
+  },
+
+  // === ANSEL ===
+  "ansel-telepathy": {
+    name: "Ansel Telepathy",
+    layer: "biological",
+    functions: ["communication"],
+    geography: ["cathead", "feral"],
+    summary: "Mind-contact without invasion—the ansels' natural capacity for respectful mental communion.",
+    official: null,
+    true: "Unlike brain-snakes and mind-probes, ansel telepathy respects interiority. Rimrock communicates with Thomas without colonizing his thought.",
+    characters: ["Rimrock"],
+    related: ["brain-snakes", "mind-probe"],
+    chapter: "3",
+    heideggerian: {
+      classification: "geviert",
+      ontologicalFunction: "Communication that respects interiority; counters invasive surveillance",
+      oudenRelation: "resists",
+      counterElement: null,
+      summary: "Ansel telepathy preserves the <em>Geviert</em> by enabling communion without colonization—mental contact that respects the other's interiority."
+    }
+  },
+  
+  "ansel-transformation": {
+    name: "Ansel Transformation",
+    layer: "biological",
+    functions: ["ontology"],
+    geography: ["ocean", "land"],
+    summary: "The ansels' emergence from ocean depths—'we burst through, splintering holes in the sky.'",
+    official: null,
+    true: "The ansels broke through the ocean surface (their 'sky') to reach the land. Their transformation models transcendence: escape from one mode of being to another.",
+    quote: "\"We burst through, splintering holes in the sky, and came out gasping into the world that is above the sky.\"",
+    characters: ["Rimrock"],
+    related: ["ansel-school-mind"],
+    chapter: "5",
+    heideggerian: {
+      classification: "geviert",
+      ontologicalFunction: "Models transcendence; demonstrates passage from one mode of being to another",
+      oudenRelation: "resists",
+      counterElement: null,
+      summary: "Ansel transformation is <em>Geviert</em> enacted—the passage from ocean to land models the possibility of breaking through to new modes of being."
+    }
+  },
+  
+  "ansel-school-mind": {
+    name: "Ansel School-Mind",
+    layer: "biological",
+    functions: ["consciousness"],
+    geography: ["ocean"],
+    summary: "The collective consciousness of the ocean depths—what Rimrock escaped.",
+    official: null,
+    true: "'We were deep ocean creatures . . . We had perfection of a sort, but it was too much like the perfection of Golden Astrobe. I lose my identity there, merged into school mind.'",
+    characters: ["Rimrock"],
+    related: ["ansel-transformation", "golden-dream"],
+    chapter: "5",
+    heideggerian: {
+      classification: "ge-stell",
+      ontologicalFunction: "Ocean-depth equivalent of Golden Dream; merger into collective",
+      oudenRelation: "serves",
+      counterElement: "Rimrock's escape to land; individual emergence",
+      summary: "The school-mind reveals that <em>Ge-Stell</em> is not unique to technology—even nature can produce merger into collective that destroys particularity."
+    }
+  },
+
+  // === TRANSCENDENT ===
+  "ouden": {
+    name: "The <em>Ouden</em>",
+    layer: "transcendent",
+    functions: [],
+    geography: ["mind"],
+    summary: "Holy Nothingness—the 'Big O,' the vacuum that devours, the god of annihilation.",
+    official: null,
+    true: "The <em>Ouden</em> appears to Thomas as presence and envelopment. 'I am that,' it says of Nothingness. 'It is a vortex.' The <em>Ouden</em> is winning: 'Every dull thing you do, you come closer to me.'",
+    quote: "\"I will annihilate you . . . I eat you up. I devour your substance. I put out the flames.\"",
+    characters: ["Thomas More", "Paul", "Rimrock"],
+    related: ["the-nine", "devil-hydra"],
+    chapter: "3",
+    heideggerian: {
+      classification: "ouden",
+      ontologicalFunction: "The Nothing perverted into goal; <em>Seinsvergessenheit</em> deified",
+      oudenRelation: "serves",
+      counterElement: "The Kindling; the Promise; the daily killing of the Devil",
+      summary: "The <em>Ouden</em> is Heidegger's Nothing perverted—instead of the productive ground of meaning, it becomes the active vortex of annihilation."
+    }
+  },
+  
+  "passage-dreams": {
+    name: "Passage Dreams",
+    layer: "transcendent",
+    functions: [],
+    geography: ["interstellar", "mind"],
+    summary: "Prophetic visions during interstellar travel—dreams 'out of time.'",
+    official: null,
+    true: "Thomas sees Kingmaker as a 'great golden spider'; Foreman as a hawk weeping over cockle shells. 'Those dreams (being out of time) could be of either past or future things.'",
+    quote: "\"It was another of those passage dreams up from the cellar of my mind.\"",
+    characters: ["Thomas More", "Paul"],
+    related: ["hopp-equation", "ouden"],
+    chapter: "3",
+    heideggerian: {
+      classification: "geviert",
+      ontologicalFunction: "Access to Being outside the positioning system; preserve mystery against calculation",
+      oudenRelation: "resists",
+      counterElement: null,
+      summary: "Passage dreams preserve the <em>Geviert</em> by giving access to meaning that exceeds calculation—they defeat Code-Crackers-Supreme."
+    }
+  },
+  
+  "devil-hydra": {
+    name: "The Hydra-Devil",
+    layer: "transcendent",
+    functions: [],
+    geography: ["feral"],
+    summary: "A thousand-kilogram sea monster ritually slain each day—'the Devil must be killed afresh.'",
+    official: null,
+    true: "Hunted by green-robed monks. Father Oddopter insists the combat is literal: 'You have just seen us slay the Devil, and you ask whether he be.'",
+    quote: "\"The Devil must be killed afresh somewhere every day. If ever he is not, then our days be at an end.\"",
+    characters: ["Father Oddopter", "Evita", "Paul"],
+    related: ["ouden", "harpoon"],
+    chapter: "6",
+    heideggerian: {
+      classification: "geviert",
+      ontologicalFunction: "Incarnation of <em>Ouden</em> for daily combat; maintains the boundary between Being and Nothingness",
+      oudenRelation: "resists",
+      counterElement: null,
+      summary: "The Devil-hydra embodies the daily combat with the Nothing that preserves the <em>Geviert</em>—ritual violence maintaining the world."
+    }
+  },
+  
+  "the-promise": {
+    name: "The Promise",
+    layer: "transcendent",
+    functions: ["faith"],
+    geography: ["cathead"],
+    summary: "The divine assurance that the Church will endure until the end of the world.",
+    official: null,
+    true: "'We have the Promise. Christ has walked on Astrobe in human form, in company of Saint Klingensmith. The burning promise was given, and the flame begins to rise.'",
+    quote: "\"'Tis never finished, Thomas, 'tis never hopeless.\"",
+    characters: ["Metropolitan"],
+    related: ["kindling", "mass"],
+    chapter: "8",
+    heideggerian: {
+      classification: "geviert",
+      ontologicalFunction: "Direct counter to Ouden; maintains divine dimension of the Fourfold",
+      oudenRelation: "resists",
+      counterElement: null,
+      summary: "The Promise preserves the <em>Geviert</em>'s divine dimension—the assurance that transcendence persists despite the <em>Ouden</em>'s apparent victory."
+    }
+  },
+  
+  "kindling": {
+    name: "The Kindling",
+    layer: "transcendent",
+    functions: [],
+    geography: ["universal"],
+    summary: "The original divine intervention that the <em>Ouden</em> seeks to extinguish.",
+    official: null,
+    true: "'There was only one kindling. I was overwhelmed only once. But I gain on it. I have put it out almost everywhere.' What remains is what the <em>Ouden</em> must extinguish.",
+    quote: "\"There was only one kindling. I was overwhelmed only once.\"",
+    characters: ["Ouden"],
+    related: ["the-promise", "transcendent-yeast"],
+    chapter: "3",
+    heideggerian: {
+      classification: "geviert",
+      ontologicalFunction: "The original gift of Being; what Ouden seeks to extinguish",
+      oudenRelation: "resists",
+      counterElement: null,
+      summary: "The Kindling is Heidegger's 'Es gibt'—the original giving of Being that grounds all existence and that the Nothing can never fully extinguish."
+    }
+  },
+  
+  "mass": {
+    name: "The Mass (Feral)",
+    layer: "transcendent",
+    functions: ["liturgy"],
+    geography: ["feral", "goslar"],
+    summary: "The authentic liturgy preserved in the feral strips—'the noblest of all Superstitions.'",
+    official: null,
+    true: "Father Oddopter says mass 'For those here present who will die this day.' The feral mass gathers the Fourfold: earth, sky, mortals, divine presence.",
+    quote: "\"I have never heard the collect of my own mass before.\"",
+    characters: ["Father Oddopter", "Thomas More"],
+    related: ["slot-church", "the-promise"],
+    chapter: "6",
+    heideggerian: {
+      classification: "geviert",
+      ontologicalFunction: "Gathers the Fourfold; maintains the encounter of earth, sky, mortals, divinities",
+      oudenRelation: "resists",
+      counterElement: "Slot-church (liturgy become burlesque)",
+      summary: "The Mass is the supreme <em>Geviert</em> technology—the gathering of all four dimensions in the ritual encounter that preserves world against the Nothing."
+    }
+  },
+  
+  "slot-church": {
+    name: "The Slot-Church",
+    layer: "transcendent",
+    functions: ["burlesque"],
+    geography: ["cosmopolis"],
+    summary: "Mechanized 'replica' of the Mass—a grotesque puppet show for a coin.",
+    official: "Period statuary of interest to the specialist.",
+    true: "A priest in 'pearl-gray derby hat, swish-boy sideburns, and common green shorts' jerks and intones. At Consecration: 'Brought to you Courtesy of Grailo Grape-Ape.'",
+    quote: "\"Why, the whole thing has turned into a dirty burlesque.\"",
+    characters: ["Thomas More", "Paul"],
+    related: ["mass", "replica"],
+    chapter: "5",
+    heideggerian: {
+      classification: "seinsvergessenheit",
+      ontologicalFunction: "Liturgy reduced to entertainment; the <em>Geviert</em> become spectacle",
+      oudenRelation: "serves",
+      counterElement: "The true Mass in the feral strips",
+      summary: "The slot-church implements <em>Seinsvergessenheit</em> in liturgy—the sacred reduced to coin-operated burlesque, the <em>Geviert</em> become spectacle."
+    }
+  },
+  
+  "stranger": {
+    name: "The Stranger",
+    layer: "transcendent",
+    functions: [],
+    geography: ["cosmopolis"],
+    summary: "The invisible being who appears at Thomas's execution—whom the guards cannot see.",
+    official: null,
+    true: "'Somehow the guards were unable to see him.' The Stranger speaks to Thomas, offers passage: 'Will it work, do you think? How droll! Can a man have more heads than two?'",
+    characters: ["Thomas More"],
+    related: ["transcendent-yeast", "the-promise"],
+    chapter: "14",
+    heideggerian: {
+      classification: "geviert",
+      ontologicalFunction: "Divine irruption into the <em>Ge-Stell</em>; what the Programmed cannot perceive",
+      oudenRelation: "resists",
+      counterElement: null,
+      summary: "The Stranger represents the <em>Geviert</em> breaking into the technological world—the divine dimension that <em>Ge-Stell</em> cannot perceive or position."
+    }
+  },
+  
+  // === ADDITIONAL MECHANICAL ===
+  "eloquence-machine": {
+    name: "Eloquence Machines",
+    layer: "mechanical",
+    functions: ["manipulation", "communication"],
+    geography: ["cosmopolis"],
+    summary: "Devices that analyze personal charisma and teach rhetoric—but their products ring false.",
+    official: "Intricate machines that break the personal aura down into its elements, enabling production of effective speakers.",
+    true: "The eloquence machines represent Astrobe's attempt to manufacture soul by analysis. They have 'chopped up' the bird of charisma—but cannot reassemble it.",
+    quote: "\"It is like chopping up a bird, but can you make a bird?\"",
+    characters: ["Thomas More", "Kingmaker"],
+    related: ["precis-machine", "programmed-persons"],
+    chapter: "4",
+    heideggerian: {
+      classification: "ge-stell",
+      ontologicalFunction: "Positions charisma as analyzable resource; attempts to manufacture soul",
+      oudenRelation: "serves",
+      counterElement: "The laughter of the people—authentic response defeats manufactured rhetoric",
+      summary: "Eloquence machines exemplify <em>Ge-Stell</em>'s failure at the limit—soul cannot be positioned as standing reserve."
+    }
+  },
+  
+  "air-dome": {
+    name: "Air Domes",
+    layer: "mechanical",
+    functions: ["environment"],
+    geography: ["cosmopolis"],
+    summary: "Weather control systems regulating rainfall over cities—when they function.",
+    official: "The weather and oceans have been controlled. Rains fall always at their scheduled hour.",
+    true: "On the eve of Thomas's execution, they mysteriously fail. 'It rained indiscriminately on Cosmopolis.' Even the elements refuse the Dream.",
+    quote: "\"The controlled air domes were not working . . .\"",
+    characters: [],
+    related: ["sensing-machine"],
+    chapter: "13",
+    heideggerian: {
+      classification: "ge-stell",
+      ontologicalFunction: "Positions weather/sky as controllable resource; abolishes the sky as <em>Geviert</em> dimension",
+      oudenRelation: "serves",
+      counterElement: "Their failure on execution eve—sky reasserts itself",
+      summary: "Air domes implement <em>Ge-Stell</em>'s control of the sky dimension—but their failure at the crucial moment reveals the <em>Geviert</em>'s persistence."
+    }
+  },
+  
+  "star-king": {
+    name: "Star King",
+    layer: "mechanical",
+    functions: ["travel"],
+    geography: ["interstellar"],
+    summary: "Paul's small spaceboat, marooned in unknown orbit—the vessel of a time-traveler.",
+    official: null,
+    true: "The Star King carried Paul across centuries and light-years. Now marooned, it represents the isolation of those who move outside normal time.",
+    quote: "\"I'd rather have it than Kingmaker's flying palace.\"",
+    characters: ["Paul"],
+    related: ["hopp-equation", "flying-palace"],
+    chapter: "8",
+    heideggerian: {
+      classification: "gelassenheit",
+      ontologicalFunction: "Personal vessel outside the system; marooned status as freedom",
+      oudenRelation: "ambiguous",
+      counterElement: null,
+      summary: "The Star King represents ambiguous technology—part of interstellar travel yet Paul's personal possession, marooned outside the positioning system."
+    }
+  },
+  
+  "flying-palace": {
+    name: "Kingmaker's Flying Palace",
+    layer: "mechanical",
+    functions: ["travel"],
+    geography: ["cosmopolis", "interstellar"],
+    summary: "Cosmos Kingmaker's luxury spacecraft—symbol of the power elite's mobility.",
+    official: null,
+    true: "While the masses use transportation booths, Kingmaker travels in a private palace. The contrast reveals Astrobe's hidden hierarchies.",
+    characters: ["Kingmaker"],
+    related: ["star-king", "transport-booth"],
+    chapter: "4",
+    heideggerian: {
+      classification: "ge-stell",
+      ontologicalFunction: "Elite mobility within <em>Ge-Stell</em>; hierarchy masked as universal availability",
+      oudenRelation: "serves",
+      counterElement: "Star King (personal vessel outside elite system)",
+      summary: "The flying palace reveals <em>Ge-Stell</em>'s hidden hierarchy—elite mobility persists beneath the facade of universal positioning."
+    }
+  },
+  
+  "slag-boat": {
+    name: "Slag Boats",
+    layer: "mechanical",
+    functions: ["industrial", "travel"],
+    geography: ["cathead"],
+    summary: "Industrial vessels of Cathead that call with 'a terrible profundity' across the contaminated waters.",
+    official: null,
+    true: "The slag boats are the working ships of Cathead's brutal industrial economy—carrying ore, waste, and occasionally the dead.",
+    quote: "\"The hoot of distant slag boats calling had a terrible profundity coming over the Stoimenof Sea.\"",
+    characters: [],
+    related: ["cathead-industry", "oxypyrite"],
+    chapter: "1",
+    heideggerian: {
+      classification: "gelassenheit",
+      ontologicalFunction: "Honest labor-technology; the 'terrible profundity' reveals authentic existence",
+      oudenRelation: "resists",
+      counterElement: null,
+      summary: "Slag boats embody <em>Gelassenheit</em> through honest labor—their terrible profundity is the sound of authentic existence against the Dream."
+    }
+  },
+  
+  "jungle-winch": {
+    name: "Jungle Winch",
+    layer: "mechanical",
+    functions: ["weapon"],
+    geography: ["feral"],
+    summary: "Copperhead's improvised device for disemboweling the hydra—vines and counter-poise.",
+    official: null,
+    true: "Father Copperhead builds a 'sort of jungle winch with a counter-poise of straining vines' to lay out the hydra's entrails for examination.",
+    characters: ["Father Copperhead"],
+    related: ["devil-hydra", "harpoon"],
+    chapter: "6",
+    heideggerian: {
+      classification: "gelassenheit",
+      ontologicalFunction: "Improvised technology; human ingenuity serving theological inquiry",
+      oudenRelation: "resists",
+      counterElement: null,
+      summary: "The jungle winch is <em>Gelassenheit</em> through improvisation—hand-built technology serving the examination of the Devil's nature."
+    }
+  },
+  
+  "staves-pokers": {
+    name: "Staves and Pokers",
+    layer: "mechanical",
+    functions: ["weapon"],
+    geography: ["cathead"],
+    summary: "The weapons of Cathead's uprising—crude implements against programmed killers.",
+    official: null,
+    true: "When Cathead rises against the killers, they fight with 'flailing staves and pokers.' The moral asymmetry underscores the conflict.",
+    characters: [],
+    related: ["programmed-killers"],
+    chapter: "1",
+    heideggerian: {
+      classification: "gelassenheit",
+      ontologicalFunction: "Crude weapons as moral witness; asymmetry reveals truth",
+      oudenRelation: "resists",
+      counterElement: null,
+      summary: "Staves and pokers embody <em>Gelassenheit</em> through their very inadequacy—the moral asymmetry of crude implements against programmed killers reveals the truth of the conflict."
+    }
+  },
+  
+  "scaffold": {
+    name: "The Scaffold",
+    layer: "mechanical",
+    functions: ["execution"],
+    geography: ["cosmopolis"],
+    summary: "The public execution platform where Thomas dies his second death—'slippery with blood.'",
+    official: null,
+    true: "The scaffold is public, ceremonial, meaningful. The 'forerunner wave' of thirty persons dies around its foot, making the steps slippery with blood.",
+    quote: "\"There was only a moment there, slippery with blood, and then the great blade fell.\"",
+    characters: ["Thomas More", "Adam", "Paul", "Battersea"],
+    related: ["ritual-blade", "termination-booth"],
+    chapter: "14",
+    heideggerian: {
+      classification: "geviert",
+      ontologicalFunction: "Death as public event; martyrdom as world-transformation",
+      oudenRelation: "ambiguous",
+      counterElement: "Termination booths (private disposal)",
+      summary: "The scaffold preserves death as meaningful public event—the site where martyrdom triggers the 'transcendent yeast' that transforms the world."
+    }
+  },
+  
+  "electrum-doors": {
+    name: "Electrum Doors",
+    layer: "mechanical",
+    functions: ["architecture"],
+    geography: ["cosmopolis"],
+    summary: "The great doors of Golden Astrobe's public buildings—'too large to take in with a single glance.'",
+    official: null,
+    true: "The electrum doors represent Astrobe's monumental architecture—overwhelming scale as a form of control.",
+    characters: [],
+    related: ["convocation-hall"],
+    chapter: "4",
+    heideggerian: {
+      classification: "ge-stell",
+      ontologicalFunction: "Architecture of overwhelm; scale as positioning",
+      oudenRelation: "serves",
+      counterElement: "Human-scale feral architecture",
+      summary: "Electrum doors implement <em>Ge-Stell</em> through architecture—overwhelming scale positions citizens as small within the system."
+    }
+  },
+  
+  "great-bells": {
+    name: "Great Bells",
+    layer: "mechanical",
+    functions: ["communication"],
+    geography: ["cosmopolis"],
+    summary: "The bells that sound through Cosmopolis—marking time in the timeless city.",
+    official: null,
+    true: "Even Golden Astrobe requires temporal markers. The great bells persist as vestiges of older order within the Dream.",
+    characters: [],
+    related: ["exultation-trumpets"],
+    chapter: "4",
+    heideggerian: {
+      classification: "geviert",
+      ontologicalFunction: "Temporal markers preserving authentic time; vestiges of <em>Geviert</em> within <em>Ge-Stell</em>",
+      oudenRelation: "resists",
+      counterElement: null,
+      summary: "The great bells preserve vestiges of the <em>Geviert</em> within <em>Ge-Stell</em>—temporal markers that resist the abolition of meaningful time."
+    }
+  },
+  
+  "exultation-trumpets": {
+    name: "Exultation Trumpets",
+    layer: "mechanical",
+    functions: ["celebration"],
+    geography: ["cosmopolis"],
+    summary: "Ceremonial instruments sounding Thomas's arrival at Convocation Hall.",
+    official: null,
+    true: "'There were exultation trumpets to be heard above the happy babble.' The trumpets mark Thomas's public triumph—before his fall.",
+    characters: ["Thomas More"],
+    related: ["great-bells", "convocation-hall"],
+    chapter: "4",
+    heideggerian: {
+      classification: "ge-stell",
+      ontologicalFunction: "Manufactured celebration; triumph as positioning",
+      oudenRelation: "serves",
+      counterElement: "The silence after execution",
+      summary: "Exultation trumpets implement <em>Ge-Stell</em> in celebration—manufactured triumph positioning Thomas for his role in the Dream."
+    }
+  },
+  
+  // === ADDITIONAL CYBERNETIC ===
+  "mind-scanner": {
+    name: "Mind-Scanners",
+    layer: "cybernetic",
+    functions: ["surveillance", "manipulation"],
+    geography: ["cosmopolis", "mind"],
+    summary: "Personal devices under the Open Mind Act—direct mental invasion by any citizen.",
+    official: "Available for everyone under the Open Mind Act. 'I Have As Much Right In Your Mind As You Have.'",
+    true: "Recalcitrants who resent having their minds invaded can be cited for antisocial acts and haled into court.",
+    quote: "\"How can all minds become alike and merge into one if each aspect is not free to examine every other aspect?\"",
+    characters: ["Thomas More"],
+    related: ["pandomation", "mind-probe", "open-mind-act"],
+    chapter: "10",
+    heideggerian: {
+      classification: "ge-stell",
+      ontologicalFunction: "Democratized mind-invasion; thought as universally available resource",
+      oudenRelation: "serves",
+      counterElement: "Thomas shutting them out—violation of Open Mind Act",
+      summary: "Mind-scanners extend <em>Ge-Stell</em> to all citizens—universal right to invade thought, completing the abolition of interiority."
+    }
+  },
+  
+  "sensing-machine": {
+    name: "Sensing Machines",
+    layer: "cybernetic",
+    functions: ["surveillance", "governance"],
+    geography: ["cosmopolis"],
+    summary: "Automated voting and opinion-assessment devices that replaced human political judgment.",
+    official: "Machines that assess and compile the weight of opinion with total objectivity.",
+    true: "The sensing machines gave Thomas 'one of the clearest victories ever'—but they register only what has been programmed into the population.",
+    quote: "\"Everything was now left to the sensing machines.\"",
+    characters: ["Thomas More"],
+    related: ["code-cracker", "weighted-vote"],
+    chapter: "11",
+    heideggerian: {
+      classification: "seinsvergessenheit",
+      ontologicalFunction: "Replaces judgment with calculation; opinion as resource to be sensed",
+      oudenRelation: "serves",
+      counterElement: "The 'great loosening up' they cannot detect",
+      summary: "Sensing machines implement <em>Seinsvergessenheit</em> in politics—judgment replaced by calculation, unable to sense authentic human awakening."
+    }
+  },
+  
+  "sender": {
+    name: "Sender",
+    layer: "cybernetic",
+    functions: ["surveillance", "communication"],
+    geography: ["cosmopolis", "mind"],
+    summary: "A device implanted in Programmed heads—transmitting their location and status.",
+    official: null,
+    true: "'He is a machine and not a man,' Charles says of Scrivener, 'and as a machine he has a sender in his head. It works both ways.'",
+    quote: "\"As a machine he has a sender in his head. It works both ways.\"",
+    characters: ["Scrivener", "Charles the Six Hundred and Twelfth"],
+    related: ["programmed-persons", "relay-center"],
+    chapter: "7",
+    heideggerian: {
+      classification: "ouden",
+      ontologicalFunction: "Self-tracking of the Programmed; internal surveillance",
+      oudenRelation: "serves",
+      counterElement: "Its betrayal—reveals position to enemies",
+      summary: "The sender shows Ouden technology's internal logic—even the servants of the Nothing are positioned and tracked within the system."
+    }
+  },
+  
+  "relay-center": {
+    name: "Relay Centers",
+    layer: "cybernetic",
+    functions: ["communication"],
+    geography: ["feral"],
+    summary: "Communication nodes in the feral strips—narrow slots where signals can pass.",
+    official: null,
+    true: "Even in the wild lands, there are relay centers. 'Get them there in that narrow slot, or they get us.'",
+    characters: [],
+    related: ["sender", "ansel-telepathy"],
+    chapter: "8",
+    heideggerian: {
+      classification: "ge-stell",
+      ontologicalFunction: "<em>Ge-Stell</em> penetration into the ferals; positioning even wilderness",
+      oudenRelation: "serves",
+      counterElement: "Narrow slots limit total coverage",
+      summary: "Relay centers show <em>Ge-Stell</em>'s reach into the ferals—but the 'narrow slot' limitation preserves spaces outside positioning."
+    }
+  },
+  
+  // === ADDITIONAL PROGRAMMED ===
+  "gell-cells": {
+    name: "Gell-Cells / Flux-Fix",
+    layer: "programmed",
+    functions: ["construction"],
+    geography: ["cosmopolis"],
+    summary: "The basic components of Programmed Persons—para-colloidal chemistry and zygote electronics.",
+    official: null,
+    true: "'We will not now talk about para-colloidal chemistry and zygote electronics, nor about gell-cells and flux-fix.' The material basis of the Programmed is deliberately obscured.",
+    characters: ["The Nine"],
+    related: ["programmed-persons"],
+    chapter: "10",
+    heideggerian: {
+      classification: "ouden",
+      ontologicalFunction: "Material substrate of nihilism; the flesh of the Nothing's servants",
+      oudenRelation: "serves",
+      counterElement: "Spirit entering the machines ('Left Hand of God')",
+      summary: "Gell-cells are Ouden technology at the material level—the substrate that enables 'Devils' to inhabit 'swept houses.'"
+    }
+  },
+  
+  "psychologs": {
+    name: "Psychologs",
+    layer: "programmed",
+    functions: ["manipulation"],
+    geography: ["cosmopolis"],
+    summary: "The psychological technicians of Golden Astrobe—administrators of the Dream.",
+    official: "Trained professionals ensuring the psychological health and integration of all citizens.",
+    true: "The psychologs enforce conformity through therapeutic language. They cannot recognize authentic resistance.",
+    characters: [],
+    related: ["sensing-machine", "eloquence-machine"],
+    chapter: "9",
+    heideggerian: {
+      classification: "seinsvergessenheit",
+      ontologicalFunction: "Therapeutic enforcement of forgetting; resistance labeled pathology",
+      oudenRelation: "serves",
+      counterElement: "The 'hard-heads with transcendent smell' they cannot treat",
+      summary: "Psychologs implement <em>Seinsvergessenheit</em> through therapy—authentic resistance to the Dream becomes psychological disorder to be treated."
+    }
+  },
+  
+  // === ADDITIONAL INSTITUTIONAL ===
+  "earth-severance-act": {
+    name: "Earth Severance Act",
+    layer: "institutional",
+    functions: ["law"],
+    geography: ["cosmopolis"],
+    summary: "Legislation to sever Astrobe from Earth—hidden in footnotes of unrelated bills.",
+    official: "Administrative provision regarding remnant populations.",
+    true: "The clause appears in a footnote to a footnote under section 'Remnants.' Thomas cuts it out; it returns as rider to the Botch Bill.",
+    characters: ["Thomas More"],
+    related: ["ban-beyond-act", "standardization-act"],
+    chapter: "11",
+    heideggerian: {
+      classification: "seinsvergessenheit",
+      ontologicalFunction: "Severs origin; cuts roots to enforce forgetting",
+      oudenRelation: "serves",
+      counterElement: "Thomas's discovery of the hidden clause",
+      summary: "The Earth Severance Act implements <em>Seinsvergessenheit</em> by cutting roots—severing Astrobe from its origin-world to complete the forgetting."
+    }
+  },
+  
+  "standardization-act": {
+    name: "Ninth Standardization Act",
+    layer: "institutional",
+    functions: ["law"],
+    geography: ["cosmopolis"],
+    summary: "Legislation standardizing mind as well as objects—the legal basis for merger.",
+    official: "Ensuring uniformity in all aspects of social life for optimal integration.",
+    true: "Thomas reads the bill minutely, discovering it standardizes not just products but minds. 'Someone else thinking with my mind.'",
+    characters: ["Thomas More"],
+    related: ["open-mind-act", "ban-beyond-act"],
+    chapter: "11",
+    heideggerian: {
+      classification: "bestand",
+      ontologicalFunction: "Positions minds as standardizable units; humans as interchangeable resources",
+      oudenRelation: "serves",
+      counterElement: "Thomas's resistance—reading bills minutely",
+      summary: "The Standardization Act implements <em>Bestand</em> by making minds interchangeable—standardization extending from objects to souls."
+    }
+  },
+  
+  "benignity-bill": {
+    name: "Compulsory Benignity Bill",
+    layer: "institutional",
+    functions: ["law"],
+    geography: ["cosmopolis"],
+    summary: "Legislation requiring openness beyond even the Open Mind Act—with 'fangs' in enabling clauses.",
+    official: "Ensuring universal goodwill and openness among all citizens.",
+    true: "Thomas sees that 'fangs grow back via enabling acts.' The benignity is compulsory—forced openness concealing coercion.",
+    characters: ["Thomas More"],
+    related: ["open-mind-act"],
+    chapter: "11",
+    heideggerian: {
+      classification: "ge-stell",
+      ontologicalFunction: "Forces openness; goodwill as mandatory positioning",
+      oudenRelation: "serves",
+      counterElement: "The hidden fangs Thomas discovers",
+      summary: "The Benignity Bill extends <em>Ge-Stell</em> into affect—even goodwill must be compulsory, positioned rather than authentic."
+    }
+  },
+  
+  "lawmasters": {
+    name: "The Lawmasters",
+    layer: "institutional",
+    functions: ["governance"],
+    geography: ["cosmopolis"],
+    summary: "The legislative apparatus of Astrobe that produces bills for presidential approval.",
+    official: "The deliberative body ensuring orderly governance of Golden Astrobe.",
+    true: "The Lawmasters attempt to slip the Ban the Beyond through as riders on unrelated bills. They serve the Nine without knowing it.",
+    characters: [],
+    related: ["the-nine", "sensing-machine"],
+    chapter: "11",
+    heideggerian: {
+      classification: "ge-stell",
+      ontologicalFunction: "Legislative apparatus positioning law as resource; governance as system",
+      oudenRelation: "serves",
+      counterElement: "Thomas's legal expertise—reading every word",
+      summary: "The Lawmasters are the legislative apparatus of <em>Ge-Stell</em>—producing bills that position beings without understanding whom they serve."
+    }
+  },
+  
+  "political-parties": {
+    name: "Political Parties",
+    layer: "institutional",
+    functions: ["governance"],
+    geography: ["cosmopolis"],
+    summary: "The Third Compromise Party and others—political machinery serving the Dream.",
+    official: "Democratic organizations representing diverse citizen interests.",
+    true: "The parties 'beat the drum' for Thomas without understanding him. Political machinery continues while actual governance belongs to the Nine.",
+    characters: ["Pottscamp"],
+    related: ["lawmasters", "sensing-machine"],
+    chapter: "4",
+    heideggerian: {
+      classification: "seinsvergessenheit",
+      ontologicalFunction: "Simulates political choice while serving the Dream; democracy as spectacle",
+      oudenRelation: "serves",
+      counterElement: "Thomas's actual resistance surprises them",
+      summary: "Political parties implement <em>Seinsvergessenheit</em> through simulated choice—the appearance of politics while actual power serves the Nothing."
+    }
+  },
+  
+  "weighted-vote": {
+    name: "Weighted Voting",
+    layer: "institutional",
+    functions: ["governance"],
+    geography: ["cosmopolis"],
+    summary: "Voters rated by conformity to the Dream—their votes weighted accordingly.",
+    official: "Ensuring that responsible citizens have appropriate influence in governance.",
+    true: "Those who conform to the Dream have heavier votes. The system rewards forgetting and punishes resistance.",
+    characters: [],
+    related: ["sensing-machine", "political-parties"],
+    chapter: "9",
+    heideggerian: {
+      classification: "ge-stell",
+      ontologicalFunction: "Positions conformity as value; votes as resources to be weighted",
+      oudenRelation: "serves",
+      counterElement: "Thomas's 'clear victory' despite the weighting",
+      summary: "Weighted voting implements <em>Ge-Stell</em> in democracy—conformity rewarded, resistance devalued, citizenship itself positioned."
+    }
+  },
+  
+  "stoimen-detain": {
+    name: "Stoimenof Detain",
+    layer: "institutional",
+    functions: ["economy"],
+    geography: ["cathead"],
+    summary: "The pewter coin of lesser value—currency of the very poor.",
+    official: null,
+    true: "Even below the gold stoimenof d'or, there is the pewter detain. Economic gradation persists in Cathead's chosen poverty.",
+    characters: [],
+    related: ["stoimen-dor"],
+    chapter: "5",
+    heideggerian: {
+      classification: "gelassenheit",
+      ontologicalFunction: "Economic gradation within resistance; poverty as authentic relation",
+      oudenRelation: "resists",
+      counterElement: null,
+      summary: "The stoimenof detain preserves economic particularity even among the poor—gradation as authentic relation against the Dream's homogeneity."
+    }
+  },
+  
+  "convocation-hall": {
+    name: "Convocation Hall",
+    layer: "institutional",
+    functions: ["governance", "ceremony"],
+    geography: ["cosmopolis"],
+    summary: "The great assembly hall where Thomas receives his transcendent ovation.",
+    official: null,
+    true: "In Convocation Hall, Thomas receives 'a transcendence of ovation . . . the only one ever recorded.' The triumph precedes his fall.",
+    characters: ["Thomas More"],
+    related: ["electrum-doors", "exultation-trumpets"],
+    chapter: "4",
+    heideggerian: {
+      classification: "ge-stell",
+      ontologicalFunction: "Architecture of manufactured triumph; ceremony as positioning",
+      oudenRelation: "serves",
+      counterElement: "The ovation's transcendence escapes its purpose",
+      summary: "Convocation Hall is <em>Ge-Stell</em> architecture—but the 'transcendence' of Thomas's ovation hints at something exceeding the system's positioning."
+    }
+  },
+  
+  "reparation-tower": {
+    name: "Reparation Tower",
+    layer: "institutional",
+    functions: ["punishment"],
+    geography: ["cosmopolis"],
+    summary: "Where 'Reparation' is served—the prison system of Golden Astrobe.",
+    official: "Facility for the rehabilitation and reintegration of antisocial elements.",
+    true: "The Tower is where resisters are sent for 'reparation.' Its very name conceals punishment as therapy.",
+    characters: [],
+    related: ["psychologs"],
+    chapter: "8",
+    heideggerian: {
+      classification: "seinsvergessenheit",
+      ontologicalFunction: "Punishment disguised as repair; resistance as damage to be fixed",
+      oudenRelation: "serves",
+      counterElement: "Cathead's chosen suffering outside the system",
+      summary: "Reparation Tower implements <em>Seinsvergessenheit</em> through therapeutic punishment—resistance becomes damage requiring 'repair.'"
+    }
+  },
+  
+  // === ADDITIONAL BIOLOGICAL ===
+  "cathead-industry": {
+    name: "Cathead Industry",
+    layer: "biological",
+    functions: ["labor"],
+    geography: ["cathead"],
+    summary: "The brutal industrial complex of Cathead—'archaic and inhuman and expensive processes.'",
+    official: null,
+    true: "Cathead produces nothing not produced elsewhere. Its industries exist for suffering itself—proof of authentic life against the Dream.",
+    quote: "\"Twenty million persons . . . grown up in the space of less than twenty years.\"",
+    characters: ["Thomas More"],
+    related: ["oxypyrite", "lunger-disease", "slag-boat"],
+    chapter: "8",
+    heideggerian: {
+      classification: "gelassenheit",
+      ontologicalFunction: "Industry as resistance; suffering-labor proving existence",
+      oudenRelation: "resists",
+      counterElement: null,
+      summary: "Cathead industry is <em>Gelassenheit</em> through refusal—archaic processes chosen over Golden efficiency, suffering as proof of Being."
+    }
+  },
+  
+  "ansel": {
+    name: "Ansels (General)",
+    layer: "biological",
+    functions: ["labor", "communication"],
+    geography: ["cathead", "ocean"],
+    summary: "Seal-like creatures native to Astrobe—telepathic beings who 'broke through the sky.'",
+    official: null,
+    true: "'An ansel is in appearance a little like a seal of old earth. It can slither with great speed along the land . . . And it has curious mental powers.'",
+    quote: "\"How the new species is acquired I do not know, but every species can tell the difference.\"",
+    characters: ["Rimrock"],
+    related: ["ansel-telepathy", "ansel-transformation"],
+    chapter: "3",
+    heideggerian: {
+      classification: "geviert",
+      ontologicalFunction: "Liminal beings bridging worlds; model of transcendence",
+      oudenRelation: "resists",
+      counterElement: null,
+      summary: "Ansels preserve the <em>Geviert</em> as liminal beings—creatures who demonstrate transcendence from one mode of being to another."
+    }
+  },
+  
+  "transfiguration": {
+    name: "Transfiguration",
+    layer: "biological",
+    functions: ["transformation"],
+    geography: ["feral"],
+    summary: "The fundamental change that occurs through encounter with extremity—'something new burned into them.'",
+    official: null,
+    true: "'They had been transfigured on the mountain. They were not quite the same people they had been. Something new had been burned into them.'",
+    characters: ["Thomas More", "Paul", "Evita"],
+    related: ["electric-mountain", "passage-dreams"],
+    chapter: "7",
+    heideggerian: {
+      classification: "geviert",
+      ontologicalFunction: "Transformation through encounter; extremity as passage",
+      oudenRelation: "resists",
+      counterElement: null,
+      summary: "Transfiguration is the <em>Geviert</em>'s transformative power—encounter with extremity that changes being rather than destroying it."
+    }
+  },
+  
+  // === ADDITIONAL BIOLOGICAL (Feral Creatures) ===
+  "devil-forms": {
+    name: "Devil Forms (Direwolf, Panther)",
+    layer: "biological",
+    functions: ["antagonist"],
+    geography: ["feral"],
+    summary: "The various shapes the Devil takes—'some days he is a mad dire-wolf, some days a porche's-panther.'",
+    official: null,
+    true: "The Devil is not always a hydra. The daily combat takes different forms—the adversary shifts shape but must still be killed.",
+    quote: "\"He's not always a hydra, you know.\"",
+    characters: ["Father Oddopter"],
+    related: ["devil-hydra", "ouden"],
+    chapter: "6",
+    heideggerian: {
+      classification: "geviert",
+      ontologicalFunction: "The Nothing's many forms; shape-shifting adversary requiring daily combat",
+      oudenRelation: "resists",
+      counterElement: null,
+      summary: "The Devil's forms reveal the <em>Geviert</em>'s daily struggle—the Nothing takes many shapes but must be combated in each."
+    }
+  },
+  
+  "jerusalem-coney": {
+    name: "Jerusalem Coney",
+    layer: "biological",
+    functions: ["fauna"],
+    geography: ["feral"],
+    summary: "A creature of the feral strips—part of the wild ecosystem outside Golden Astrobe.",
+    official: null,
+    true: "The jerusalem coney is one of many creatures inhabiting the feral lands. Its very existence testifies to wildness beyond the Dream.",
+    characters: [],
+    related: ["rouk", "kastroides"],
+    chapter: "6",
+    heideggerian: {
+      classification: "geviert",
+      ontologicalFunction: "Wild creature preserving earth-dimension; life outside positioning",
+      oudenRelation: "resists",
+      counterElement: null,
+      summary: "The jerusalem coney preserves the <em>Geviert</em>'s earth dimension—wild fauna that refuses positioning as resource."
+    }
+  },
+  
+  "rouk": {
+    name: "Rouks",
+    layer: "biological",
+    functions: ["fauna"],
+    geography: ["feral"],
+    summary: "Predatory creatures of the feral strips—dangerous wildlife outside civilization.",
+    official: null,
+    true: "Rouks are among the dangers of feral travel. The ferals are not safe—they preserve genuine danger against the Dream's security.",
+    characters: [],
+    related: ["jerusalem-coney", "devil-hydra"],
+    chapter: "6",
+    heideggerian: {
+      classification: "geviert",
+      ontologicalFunction: "Dangerous fauna preserving authentic risk; wildness as <em>Geviert</em>",
+      oudenRelation: "resists",
+      counterElement: null,
+      summary: "Rouks preserve the <em>Geviert</em> through danger—authentic risk that the Dream's total security would abolish."
+    }
+  },
+  
+  "kastroides": {
+    name: "Kastroides",
+    layer: "biological",
+    functions: ["fauna"],
+    geography: ["feral"],
+    summary: "Large creatures of the feral strips—the wild megafauna of Astrobe.",
+    official: null,
+    true: "The kastroides represent Astrobe's native megafauna, surviving in the feral regions where civilization has not reached.",
+    characters: [],
+    related: ["jerusalem-coney", "rouk"],
+    chapter: "6",
+    heideggerian: {
+      classification: "geviert",
+      ontologicalFunction: "Megafauna preserving earth-scale; creatures too large for positioning",
+      oudenRelation: "resists",
+      counterElement: null,
+      summary: "Kastroides preserve the <em>Geviert</em>'s earth dimension at scale—creatures that cannot be positioned as resources."
+    }
+  },
+  
+  "lazarus-lion": {
+    name: "Lazarus Lions",
+    layer: "biological",
+    functions: ["fauna"],
+    geography: ["feral"],
+    summary: "Fierce predators of the feral strips—named for their apparent returns from death.",
+    official: null,
+    true: "The Lazarus lions are named for their seeming resurrections—returning from apparent death. Even the fauna partake of transcendence.",
+    characters: [],
+    related: ["devil-forms", "transfiguration"],
+    chapter: "6",
+    heideggerian: {
+      classification: "geviert",
+      ontologicalFunction: "Fauna embodying resurrection; wild creatures partaking of transcendence",
+      oudenRelation: "resists",
+      counterElement: null,
+      summary: "Lazarus lions preserve the <em>Geviert</em> by embodying resurrection—even the wild fauna partake of transcendence outside the Dream."
+    }
+  },
+  
+  "trumpeter-birds": {
+    name: "Trumpeter Birds",
+    layer: "biological",
+    functions: ["fauna"],
+    geography: ["feral"],
+    summary: "Birds whose calls echo through the feral strips—natural sound against the Dream's silence.",
+    official: null,
+    true: "The trumpeter birds provide natural music in the ferals—sound not manufactured or positioned but arising from life itself.",
+    characters: [],
+    related: ["exultation-trumpets"],
+    chapter: "6",
+    heideggerian: {
+      classification: "geviert",
+      ontologicalFunction: "Natural sound preserving sky-dimension; song outside positioning",
+      oudenRelation: "resists",
+      counterElement: "Exultation trumpets (manufactured sound)",
+      summary: "Trumpeter birds preserve the <em>Geviert</em>'s sky dimension through authentic sound—calls arising from life rather than manufactured ceremony."
+    }
+  },
+  
+  // === ADDITIONAL TRANSCENDENT ===
+  "evita": {
+    name: "Evita's Nature",
+    layer: "transcendent",
+    functions: [],
+    geography: ["cathead", "feral"],
+    summary: "The 'legend girl-woman' whose existence rationalists doubt—Eva and Lilith in one.",
+    official: null,
+    true: "Hair color, eye color, voice—all perceived differently by each observer. She enters possessed states, passes through doors, claims to have 'gone to Hell to prove a point.'",
+    quote: "\"You are no Eva, but the Lilith who was before her.\" \"I am both. Did you not know that they were one?\"",
+    characters: ["Thomas More", "Adam"],
+    related: ["devil-hydra", "passage-dreams"],
+    chapter: "5",
+    heideggerian: {
+      classification: "geviert",
+      ontologicalFunction: "Mythic being transcending ordinary perception; Lilith/Eva unity",
+      oudenRelation: "resists",
+      counterElement: null,
+      summary: "Evita preserves the <em>Geviert</em> as living myth—a being whose nature exceeds rational categorization, embodying transcendent unity."
+    }
+  },
+  
+  "electric-mountain": {
+    name: "Electric Mountain",
+    layer: "transcendent",
+    functions: [],
+    geography: ["feral"],
+    summary: "Site of passage phenomena—where hallucination becomes reality and transfiguration occurs.",
+    official: null,
+    true: "'From here on up we are in the region of hallucination. The most rational man ever born, if he ascend to a certain height, will see things that are not there.'",
+    quote: "\"Lightning, a billion times as bright as that on Electric Mountain . . .\"",
+    characters: ["Thomas More", "Walter"],
+    related: ["passage-dreams", "transfiguration"],
+    chapter: "7",
+    heideggerian: {
+      classification: "geviert",
+      ontologicalFunction: "Site of passage; where reality and vision merge",
+      oudenRelation: "resists",
+      counterElement: null,
+      summary: "Electric Mountain is the <em>Geviert</em>'s vertical axis—the site where sky meets earth and transfiguration becomes possible."
+    }
+  },
+  
+  "ghosts-taibhse": {
+    name: "Ghosts / Taibhse",
+    layer: "transcendent",
+    functions: [],
+    geography: ["feral", "goslar"],
+    summary: "Spirits that manifest in the feral strips—'the same, or almost the same, as the Taibhse.'",
+    official: null,
+    true: "'Of the ghosts, however named, we can only say that they be.' Children at play 'make monsters' that become real. The feral lands remember how to dream.",
+    quote: "\"The ghosts are bad tonight, Emperor.\"",
+    characters: ["Charles the Six Hundred and Twelfth"],
+    related: ["evita", "devil-hydra"],
+    chapter: "7",
+    heideggerian: {
+      classification: "geviert",
+      ontologicalFunction: "Spirits preserving the dimension of mystery; the uncanny persisting",
+      oudenRelation: "resists",
+      counterElement: null,
+      summary: "Ghosts preserve the <em>Geviert</em>'s uncanny dimension—manifestations of mystery that Golden Astrobe's rationalism cannot eliminate."
+    }
+  },
+  
+  "adjustability-chart": {
+    name: "Adjustability Charts",
+    layer: "institutional",
+    functions: ["surveillance", "governance"],
+    geography: ["cosmopolis"],
+    summary: "Rating systems measuring citizens' conformity to the Dream—adjustment as value.",
+    official: "Diagnostic tools ensuring optimal citizen integration and happiness.",
+    true: "The charts measure how well citizens have 'adjusted' to the Dream. Resistance registers as maladjustment requiring correction.",
+    characters: [],
+    related: ["psychologs", "sensing-machine"],
+    chapter: "9",
+    heideggerian: {
+      classification: "seinsvergessenheit",
+      ontologicalFunction: "Measures forgetting; conformity quantified as 'adjustment'",
+      oudenRelation: "serves",
+      counterElement: "The 'hard-heads' who refuse adjustment",
+      summary: "Adjustability charts implement <em>Seinsvergessenheit</em> through measurement—quantifying the forgetting of Being as positive 'adjustment.'"
+    }
+  }
+};
+
+// Ontological classification metadata
+const ontoClasses = {
+  "ge-stell": {
+    name: "<em>Ge-Stell</em> Implementation",
+    german: "das <em>Ge-Stell</em>",
+    description: "Technologies that position beings as standing reserve, abolishing distance and interiority.",
+    color: "#6a4a7a"
+  },
+  "bestand": {
+    name: "<em>Bestand</em> Reduction",
+    german: "der <em>Bestand</em>",
+    description: "Technologies transforming entities into resources available on demand.",
+    color: "#7a5a4a"
+  },
+  "seinsvergessenheit": {
+    name: "<em>Seinsvergessenheit</em> Apparatus",
+    german: "<em>Seinsvergessenheit</em>",
+    description: "Technologies enforcing the forgetting of Being—elimination of transcendence.",
+    color: "#4a5a7a"
+  },
+  "ouden": {
+    name: "<em>Ouden</em> Technology",
+    german: "das <em>Ouden</em>",
+    description: "Technologies serving the inverted Nothing—<em>destructio ad nihilum</em> against <em>creatio ex nihilo</em>.",
+    color: "#3a3a3a"
+  },
+  "geviert": {
+    name: "<em>Geviert</em> Preservation",
+    german: "das <em>Geviert</em>",
+    description: "Technologies maintaining the Fourfold—earth, sky, mortals, divinities.",
+    color: "#4a7a5a"
+  },
+  "gelassenheit": {
+    name: "<em>Gelassenheit</em> Site",
+    german: "<em>Gelassenheit</em>",
+    description: "Technologies enabling releasement—openness to mystery, resistance to positioning.",
+    color: "#7a6a3a"
+  }
+};
+
+// Diagram definitions
+const diagramDefs = {
+  ouden: {
+    title: "THE <em>OUDEN</em>",
+    german: "Holy Nothingness",
+    text: `The Greek <em>οὐδέν</em> ("nothing")—but inverted from Heidegger's generative <em>das Nichts</em>. For Heidegger, "the nothing itself noths" (<em>das Nichts selbst nichtet</em>): the not-yet-a-thing on its way to becoming a thing, "an inexhaustible abundance" that is the source of all meaning. The <em>Ouden</em> is its demonic parody: a Nothing that noths into non-being, returning things to the void. It warns: "All who encounter me make the mistake of misunderstanding my nothingness. It is a vortex."`,
+    quote: `"There was only one kindling. I was overwhelmed only once. But I gain on it. I have put it out almost everywhere."`
+  },
+  annihilation: {
+    title: "ANNIHILATION DRIVE",
+    german: null,
+    text: `The gravitational pull toward non-being that motivates the novel's antagonists. The Nine confess their program: "We will terminate it all. We will close down the worlds and make an end of life." This is not entropy but active, programmed negation—the technological will-to-power revealing its ultimate aim as the abolition of existence itself.`,
+    quote: `"It will be nothing, nothing, nothing, forever."`
+  },
+  nine: {
+    title: "THE NINE",
+    german: "Programmed Masters",
+    text: `The council of "Programmed Persons" who rule Astrobe—what Thomas More calls "the deformation of mankind." These artificial beings, "devils in swept houses," serve the <em>Ouden</em>'s program while presenting themselves as humanity's benefactors. They embody <em>Ge-stell</em> as governance: the positioning-system become ruling authority.`,
+    quote: `"The Vision is the Golden Premise of Nothing Beyond; and the Conclusion is Holy Ouden, Nothing Here Either."`
+  },
+  dream: {
+    title: "THE DREAM",
+    german: "Golden Astrobe",
+    text: `The utopian planet that has achieved apparent perfection—all suffering abolished, all needs met, all humans "happy." But the Dream conceals its nature: merger into the One, the dissolution of individual existence. Thomas recognizes his own "bitter joke" from <em>Utopia</em> turned into sincere creed. The Dream is <em>Ge-stell</em> made world.`,
+    quote: `"We are devoured by Holy Nothingness, the Big O, the Ultimate Point for all us ultimates."`
+  },
+  gestell: {
+    title: "<em>Ge-stell</em>",
+    german: "Syn-thetic Com-posit(ion)ing",
+    text: `Heidegger's term for the essence of modern technology. It names "the gathering, the integration of all the modes of placing, positioning, and positing that impose themselves upon the human being." In <em>Past Master</em>, Golden Astrobe <em>is Ge-stell</em>: every being positioned for availability, every thought made accessible, every person transformed into resource for the Dream.`,
+    quote: null
+  },
+  bestand: {
+    title: "<em>Bestand</em>",
+    german: "Standing Reserve",
+    text: `What entities become under <em>Ge-stell</em>: not objects with independent existence but resources available on demand. "Its constancy is not that of an object but that of a standing reserve, the constancy of always being available." In <em>Past Master</em>, citizens are human resources for the Dream; their minds are open territory for scanning; their very thoughts are public property.`,
+    quote: null
+  },
+  seinsvergessenheit: {
+    title: "<em>Seinsvergessenheit</em>",
+    german: "Forgetfulness of Being",
+    text: `The systematic amnesia that accompanies technological existence: "our failure to recognize, respond to, and experience gratitude for being as that which grants us a place in a world of entities." In <em>Past Master</em>, this forgetfulness is institutionalized through the "Ban the Beyond Act" and enforced through the "Nothing Beyond" doctrine.`,
+    quote: null
+  },
+  resource: {
+    title: "HUMANITY AS RESOURCE",
+    german: null,
+    text: `The terminus of <em>Bestand</em>: human beings positioned as standing reserve, available for optimization, merger, and dissolution. This is what the Dream offers and what Thomas recognizes as death-in-life: existence without existence, humanity without the human.`,
+    quote: null
+  },
+  battleline: {
+    title: "THE BATTLE LINE",
+    german: null,
+    text: `The ontological divide between the forces of enframing (above) and the forces of dwelling (below). In <em>Past Master</em>, this line runs geographically between Cosmopolis (the perfected city) and the feral strips / Cathead (the wild zones where authentic existence persists). But it also runs through every character: Thomas himself must choose which side of the line he serves.`,
+    quote: null
+  },
+  dasein: {
+    title: "HUMANITY AS <em>DASEIN</em>",
+    german: "Being-there",
+    text: `<em>Dasein</em> is Heidegger's term for human existence as the site where Being discloses itself. Unlike "humanity as resource," <em>Dasein</em> is not available, not optimizable, not reducible to function. In <em>Past Master</em>, the lungers of Cathead who "cough up their lungs" prove through their suffering that they exist—they cannot be replaced, substituted, or positioned.`,
+    quote: null
+  },
+  gelassenheit: {
+    title: "<em>Gelassenheit</em>",
+    german: "Releasement",
+    text: `"A restful or passive waiting where we leave open that for which we are waiting"—Heidegger's term for the stance that resists <em>Ge-stell</em> without opposing it through violence. In <em>Past Master</em>, Cathead embodies <em>Gelassenheit</em>: its chosen suffering, its meaningless labor, its persistence in economic exchange when post-scarcity has abolished necessity.`,
+    quote: null
+  },
+  cathead: {
+    title: "CATHEAD",
+    german: "Chosen Suffering",
+    text: `The industrial slum where half a million workers labor at "absolutely killing" work, extracting oxypyrite—a mineral with "no market whatsoever, and never had." This meaningless toil is the scandal Thomas cannot understand: why choose suffering when the Dream offers painless merger? The answer is ontological: suffering proves existence. Cathead is <em>Gelassenheit</em> made place.`,
+    quote: `"It is the most terrible labor on Astrobe."`
+  },
+  feral: {
+    title: "FERAL STRIPS",
+    german: "Wild Encounter",
+    text: `The untamed zones beyond Cosmopolis where the authentic Mass is still celebrated and Father Oddopter says the collect "for those here present who will die this day." The feral strips preserve what the Dream has abolished: weather, danger, death, encounter with the other. They are residual <em>Geviert</em>—the Fourfold persisting at the margins of technological totality.`,
+    quote: null
+  },
+  geviert: {
+    title: "<em>Das Geviert</em>",
+    german: "The Fourfold",
+    text: `Heidegger's late concept for authentic dwelling: "the adapting mirror-play of the simple onefold of earth and sky, divinities and mortals." The Fourfold names the gathering of the four dimensions of existence that <em>Ge-stell</em> disrupts. In <em>Past Master</em>, the feral Mass gathers the Fourfold: earth, sky, mortals, divinities in the ritual encounter that preserves world against the Nothing.`,
+    quote: null
+  },
+  earth: {
+    title: "EARTH",
+    german: "die Erde",
+    text: `The material ground that shelters and conceals. In <em>Past Master</em>, the earth persists in Cathead's mines, in the feral strips' wild terrain, in the ocean depths where Rimrock dives for <em>stoimenof</em> coins. Earth resists total illumination—there is always more than the Dream can position.`,
+    quote: null
+  },
+  sky: {
+    title: "SKY",
+    german: "der Himmel",
+    text: `The dimension of weather, season, light—what the Dream's climate control has abolished in Cosmopolis but what persists in the feral strips. Sky names the uncontrollable that arrives: the storm, the darkness, the flash that reveals and conceals.`,
+    quote: null
+  },
+  mortals: {
+    title: "MORTALS",
+    german: "die Sterblichen",
+    text: `Human beings defined by their capacity to die as death—not to perish but to exist toward death as one's ownmost possibility. The Dream offers immortality through merger; the feral strips preserve mortality as dignity. Father Oddopter's Mass for "those who will die this day" names this dimension.`,
+    quote: null
+  },
+  divinities: {
+    title: "DIVINITIES",
+    german: "die Göttlichen",
+    text: `The divine dimension of the Fourfold—not gods as beings but the holy as dimension of existence. In <em>Past Master</em>, this is Christian: "We have the Promise. Christ has walked on Astrobe in human form, in company of Saint Klingensmith. The burning promise was given, and the flame begins to rise."`,
+    quote: null
+  },
+  kindling: {
+    title: "KINDLING",
+    german: null,
+    text: `The original divine intervention that grants existence—what the <em>Ouden</em> confesses it cannot extinguish. The Kindling is Heidegger's <em>Es gibt</em> ("it gives")—the primordial giving of Being that grounds all existence. What remains of the Kindling is what the novel's action serves to preserve: the "transcendent yeast," the "furious reaction" that martyrdom releases.`,
+    quote: `"There was only one kindling. I was overwhelmed only once."`
+  },
+  being: {
+    title: "BEING",
+    german: "das Sein",
+    text: `The ultimate ground—not a being but Being itself, that which grants beings their existence. The entire drama of <em>Past Master</em> concerns the struggle between forces that serve Being's disclosure (the Fourfold, <em>Gelassenheit</em>) and forces that serve its occlusion (the <em>Ouden</em>, <em>Ge-stell</em>). Thomas More dies—twice—for Being.`,
+    quote: null
+  }
+};
+
+// DOM Elements
+const filterBtns = document.querySelectorAll('.filter-btn');
+const viewBtns = document.querySelectorAll('.view-btn');
+const diagramView = document.getElementById('diagram-view');
+const strataView = document.getElementById('strata-view');
+const ontologyView = document.getElementById('ontology-view');
+const gridView = document.getElementById('grid-view');
+const frameworkIntro = document.getElementById('framework-intro');
+const detailOverlay = document.getElementById('detail-overlay');
+const detailPanel = document.getElementById('detail-panel');
+const closeDetailBtn = document.getElementById('close-detail');
+const diagramTooltip = document.getElementById('diagram-tooltip');
+
+let currentFilter = { type: null, value: null };
+
+function init() {
+  populateStrataItems();
+  populateOntoItems();
+  generateGridCards();
+  attachEventListeners();
+  initDiagramTooltips();
+  
+  // Show diagram view by default
+  showView('diagram');
+}
+
+function populateStrataItems() {
+  const layers = ['mechanical', 'cybernetic', 'programmed', 'institutional', 'biological', 'transcendent'];
+  layers.forEach(layer => {
+    const container = document.getElementById(`${layer}-items`);
+    if (!container) return;
+    container.innerHTML = '';
+    Object.entries(technologies).forEach(([id, tech]) => {
+      if (tech.layer === layer) {
+        const item = document.createElement('div');
+        item.className = 'stratum-item';
+        item.dataset.tech = id;
+        
+        const ontoClass = tech.heideggerian?.classification || '';
+        item.innerHTML = `${tech.name}<span class="onto-badge onto-${ontoClass}"></span>`;
+        container.appendChild(item);
+      }
+    });
+  });
+}
+
+function populateOntoItems() {
+  const classes = ['ge-stell', 'bestand', 'seinsvergessenheit', 'ouden', 'geviert', 'gelassenheit'];
+  classes.forEach(cls => {
+    const container = document.getElementById(`${cls}-items`);
+    if (!container) return;
+    container.innerHTML = '';
+    Object.entries(technologies).forEach(([id, tech]) => {
+      if (tech.heideggerian?.classification === cls) {
+        const item = document.createElement('div');
+        item.className = 'onto-item';
+        item.dataset.tech = id;
+        item.innerHTML = `${tech.name}<span class="layer-badge layer-${tech.layer}"></span>`;
+        container.appendChild(item);
+      }
+    });
+  });
+}
+
+function generateGridCards() {
+  gridView.innerHTML = '';
+  Object.entries(technologies).forEach(([id, tech]) => {
+    const card = document.createElement('div');
+    card.className = `tech-card ${tech.layer}`;
+    card.dataset.tech = id;
+    card.dataset.layer = tech.layer;
+    card.dataset.onto = tech.heideggerian?.classification || '';
+    card.dataset.oudenRelation = tech.heideggerian?.oudenRelation || '';
+    card.dataset.functions = tech.functions.join(',');
+    card.dataset.geography = tech.geography.join(',');
+    
+    const ontoClass = tech.heideggerian?.classification || '';
+    const ontoName = ontoClasses[ontoClass]?.name || '';
+    
+    card.innerHTML = `
+      <span class="layer-tag">${tech.layer}</span>
+      ${ontoClass ? `<span class="onto-tag ${ontoClass}">${ontoName}</span>` : ''}
+      <h4>${tech.name}</h4>
+      <p class="summary">${tech.summary}</p>
+    `;
+    gridView.appendChild(card);
+  });
+}
+
+function attachEventListeners() {
+  // Filter buttons
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const filter = btn.dataset.filter;
+      const onto = btn.dataset.onto;
+      const geo = btn.dataset.geo;
+      const ouden = btn.dataset.ouden;
+      
+      // Update active state in same section
+      const section = btn.closest('.filter-section');
+      section.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      
+      if (filter) applyFilter('layer', filter);
+      else if (onto) applyFilter('onto', onto);
+      else if (geo) applyFilter('geo', geo);
+      else if (ouden) applyFilter('ouden', ouden);
+    });
+  });
+  
+  // View buttons
+  viewBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      showView(btn.dataset.view);
+    });
+  });
+  
+  // Stratum headers (collapse/expand)
+  document.querySelectorAll('.stratum-header, .onto-stratum-header').forEach(header => {
+    header.addEventListener('click', () => {
+      header.parentElement.classList.toggle('collapsed');
+    });
+  });
+  
+  // Item clicks
+  document.querySelectorAll('.stratum-items, .onto-items').forEach(container => {
+    container.addEventListener('click', (e) => {
+      const item = e.target.closest('.stratum-item, .onto-item');
+      if (item) openDetail(item.dataset.tech);
+    });
+  });
+  
+  gridView.addEventListener('click', (e) => {
+    const card = e.target.closest('.tech-card');
+    if (card) openDetail(card.dataset.tech);
+  });
+  
+  closeDetailBtn.addEventListener('click', closeDetail);
+  detailOverlay.addEventListener('click', (e) => {
+    if (e.target === detailOverlay) closeDetail();
+  });
+  
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeDetail();
+  });
+}
+
+function applyFilter(type, value) {
+  currentFilter = { type, value };
+  
+  if (value === 'all') {
+    // Show all
+    document.querySelectorAll('.tech-card').forEach(card => card.classList.remove('hidden'));
+    document.querySelectorAll('.stratum, .onto-stratum').forEach(s => s.classList.remove('hidden'));
+    return;
+  }
+  
+  // Grid view filtering
+  document.querySelectorAll('.tech-card').forEach(card => {
+    let show = false;
+    if (type === 'layer') show = card.dataset.layer === value;
+    else if (type === 'onto') show = card.dataset.onto === value;
+    else if (type === 'geo') show = card.dataset.geography.includes(value);
+    else if (type === 'ouden') show = card.dataset.oudenRelation === value;
+    card.classList.toggle('hidden', !show);
+  });
+  
+  // Strata view filtering
+  if (type === 'layer') {
+    document.querySelectorAll('.stratum').forEach(s => {
+      s.classList.toggle('hidden', s.dataset.layer !== value);
+    });
+  }
+  
+  // Ontology view filtering
+  if (type === 'onto') {
+    document.querySelectorAll('.onto-stratum').forEach(s => {
+      s.classList.toggle('hidden', s.dataset.onto !== value);
+    });
+  }
+}
+
+function openDetail(techId) {
+  const tech = technologies[techId];
+  if (!tech) return;
+  
+  const titleEl = document.getElementById('detail-title');
+  const metaEl = document.getElementById('detail-meta');
+  const bodyEl = document.getElementById('detail-body');
+  
+  titleEl.textContent = tech.name;
+  
+  // Meta tags
+  const ontoClass = tech.heideggerian?.classification || '';
+  const ontoInfo = ontoClasses[ontoClass] || {};
+  
+  metaEl.innerHTML = `
+    <span class="tag" style="background: var(--${tech.layer}); color: #fff;">${tech.layer}</span>
+    ${ontoClass ? `<span class="tag" style="background: var(--${ontoClass}); color: #fff;">${ontoInfo.name}</span>` : ''}
+    ${tech.chapter ? `<span class="tag" style="background: var(--paper-dark); color: var(--ink-light);">Ch. ${tech.chapter}</span>` : ''}
+  `;
+  
+  // Body content
+  let bodyHTML = `
+    <div class="detail-section">
+      <h4>Summary</h4>
+      <p>${tech.summary}</p>
+    </div>
+  `;
+  
+  if (tech.official) {
+    bodyHTML += `
+      <div class="detail-section">
+        <h4>Official Version</h4>
+        <p>${tech.official}</p>
+      </div>
+    `;
+  }
+  
+  if (tech.true) {
+    bodyHTML += `
+      <div class="detail-section">
+        <h4>True Nature</h4>
+        <p>${tech.true}</p>
+        ${tech.quote ? `<div class="quote">${tech.quote}</div>` : ''}
+      </div>
+    `;
+  }
+  
+  // Heideggerian analysis
+  if (tech.heideggerian) {
+    const h = tech.heideggerian;
+    bodyHTML += `
+      <div class="heideggerian-analysis">
+        <h3>Ontological Analysis</h3>
+        
+        <div class="onto-field">
+          <h5>Classification</h5>
+          <span class="onto-class-badge ${h.classification}">${ontoInfo.name}</span>
+          <span class="german">(${ontoInfo.german})</span>
+        </div>
+        
+        <div class="onto-field">
+          <h5>Ontological Function</h5>
+          <p>${h.ontologicalFunction}</p>
+        </div>
+        
+        <div class="onto-field">
+          <h5>Heideggerian Summary</h5>
+          <p>${h.summary}</p>
+        </div>
+        
+        ${h.counterElement ? `
+          <div class="counter-element">
+            <strong>Counter-Element:</strong> ${h.counterElement}
+          </div>
+        ` : ''}
+      </div>
+    `;
+  }
+  
+  // Related technologies
+  if (tech.related && tech.related.length > 0) {
+    bodyHTML += `
+      <div class="detail-section">
+        <h4>Related Technologies</h4>
+        <div class="related-list">
+          ${tech.related.map(r => {
+            const related = technologies[r];
+            return related ? `<span class="related-item" data-tech="${r}">${related.name}</span>` : '';
+          }).join('')}
+        </div>
+      </div>
+    `;
+  }
+  
+  // Characters
+  if (tech.characters && tech.characters.length > 0) {
+    bodyHTML += `
+      <div class="detail-section">
+        <h4>Associated Characters</h4>
+        <p>${tech.characters.join(', ')}</p>
+      </div>
+    `;
+  }
+  
+  bodyEl.innerHTML = bodyHTML;
+  
+  // Attach related item click handlers
+  bodyEl.querySelectorAll('.related-item').forEach(item => {
+    item.addEventListener('click', () => openDetail(item.dataset.tech));
+  });
+  
+  detailOverlay.classList.add('active');
+}
+
+function closeDetail() {
+  detailOverlay.classList.remove('active');
+}
+
+function showView(view) {
+  viewBtns.forEach(b => {
+    b.classList.toggle('active', b.dataset.view === view);
+  });
+  
+  diagramView.classList.toggle('hidden', view !== 'diagram');
+  strataView.classList.toggle('hidden', view !== 'strata');
+  ontologyView.classList.toggle('hidden', view !== 'ontology');
+  gridView.classList.toggle('hidden', view !== 'grid');
+  frameworkIntro.classList.toggle('hidden', view === 'grid' || view === 'diagram');
+}
+
+function initDiagramTooltips() {
+  const targets = document.querySelectorAll('.diagram-target');
+  
+  // Map diagram terms to ontological classifications
+  const termToOnto = {
+    'gestell': 'ge-stell',
+    'bestand': 'bestand',
+    'seinsvergessenheit': 'seinsvergessenheit',
+    'geviert': 'geviert',
+    'gelassenheit': 'gelassenheit',
+    'ouden': 'ouden',
+    'nine': 'ouden',
+    'dream': 'ge-stell',
+    'resource': 'bestand',
+    'cathead': 'gelassenheit',
+    'feral': 'geviert'
+  };
+  
+  targets.forEach(target => {
+    // Add pointer cursor for clickable items
+    const term = target.dataset.term;
+    if (termToOnto[term]) {
+      target.style.cursor = 'pointer';
+    }
+    
+    // Click handler - navigate to ontology view
+    target.addEventListener('click', () => {
+      const ontoClass = termToOnto[term];
+      if (ontoClass) {
+        // Switch to ontology view
+        showView('ontology');
+        
+        // Apply filter
+        applyFilter('onto', ontoClass);
+        
+        // Update sidebar active state
+        document.querySelectorAll('.filter-btn[data-onto]').forEach(btn => {
+          btn.classList.remove('active');
+          if (btn.dataset.onto === ontoClass) {
+            btn.classList.add('active');
+          }
+        });
+        
+        // Scroll to the section
+        const section = document.querySelector(`.onto-stratum[data-onto="${ontoClass}"]`);
+        if (section) {
+          section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+    });
+    
+    target.addEventListener('mouseenter', (e) => {
+      const def = diagramDefs[term];
+      if (!def) return;
+      
+      let html = `<h3>${def.title}</h3>`;
+      if (def.german) {
+        html += `<span class="german">${def.german}</span>`;
+      }
+      html += `<p>${def.text}</p>`;
+      if (def.quote) {
+        html += `<p class="quote">${def.quote}</p>`;
+      }
+      
+      diagramTooltip.innerHTML = html;
+      diagramTooltip.classList.add('visible');
+    });
+    
+    target.addEventListener('mousemove', (e) => {
+      const padding = 15;
+      const tooltipRect = diagramTooltip.getBoundingClientRect();
+      
+      let x = e.clientX + padding;
+      let y = e.clientY + padding;
+      
+      if (x + tooltipRect.width > window.innerWidth - padding) {
+        x = e.clientX - tooltipRect.width - padding;
+      }
+      if (y + tooltipRect.height > window.innerHeight - padding) {
+        y = e.clientY - tooltipRect.height - padding;
+      }
+      
+      diagramTooltip.style.left = x + 'px';
+      diagramTooltip.style.top = y + 'px';
+    });
+    
+    target.addEventListener('mouseleave', () => {
+      diagramTooltip.classList.remove('visible');
+    });
+  });
+}
+
+// Initialize
+init();
+</script>
+
+</body>
+</html>
